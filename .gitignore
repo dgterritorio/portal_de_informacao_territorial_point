@@ -1,0 +1,71 @@
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ignore Docker & database volumes
+point-infra/postgres_data/
+
+# Ignore Drupal core files
+/point-web/web/core/
+
+# Ignore dependencies
+/point-web/vendor/
+/point-web/web/libraries/
+/point-web/web/modules/contrib/
+/point-web/web/themes/contrib/
+
+# Ignore configuration files
+/point-web/web/sites/*/settings.local.php
+/point-web/web/sites/*/settings.php
+/point-web/web/sites/*/services.yml
+/point-web/web/sites/*/settings*.php
+/point-web/web/sites/development.services.yml
+
+# Ignore paths that contain user-generated content
+/point-web/web/sites/*/public/
+/point-web/web/sites/*/private/
+/point-web/web/sites/*/tmp/
+
+# Ignore log files
+/point-web/web/sites/*/logs/
+*.log
+
+# Ignore IDE and editor files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+.project
+.metadata
+.buildpath
+.settings/
+
+# Ignore sensitive files
+.env
+.env.local
+.env.*.local
+
+# Ignore Playwright test artifacts
+/point-web/e2e-report/
+/point-web/test-results/
+
+# Ignore k6 load test results
+/load-tests/results/
+/trash/
+/lib/
+/temp/
+/point-web/data/vendor/
+/point-web/data/web/core/
+/point-web/data/web/sites/default/files/
+/point-web/data/web/modules/contrib/
+/point-web/data/web/themes/contrib/
+/point-web/data/web/themes/custom/italiagov/node_modules/
+/point-intelligence/.venv/
+*.dump
+
+# Manual generation — generated artefacts (re-run generate_*.py to rebuild)
+/docs/manuals/*.docx
+/docs/manuals/screenshots/

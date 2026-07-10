@@ -1,0 +1,517 @@
+# Docker Compose configuration for PoInT (Portal de Informação Territorial)
+# Services: point-web (frontend), point-backoffice (admin), point-integration-service (backend), PostgreSQL, Redis, Drupal
+#
+# All services are accessed through Nginx reverse proxy:
+#   https://localhost/              → point-web (frontend)
+#   https://localhost/backoffice    → point-backoffice (admin)
+#   https://localhost/api           → point-integration-service (API)
+#   https://localhost/auth          → keycloak (authentication)
+#   https://localhost/grafana       → grafana (monitoring)
+#   https://localhost/prometheus    → prometheus (metrics)
+#   https://localhost/loki          → loki (logs)
+#   https://localhost/umami         → umami (analytics)
+#   https://drupal.localhost        → drupal (CMS)
+
+services:
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: point-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./point-infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./point-infra/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./point-infra/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - point-web
+      - point-backoffice
+      - point-integration-service
+      - point-auth-server
+      - grafana
+      - prometheus
+      - loki
+      - umami
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: point-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_USER: postgres
+      POSTGRES_DB: point
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./point-infra/init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - point_network
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # PostgreSQL + pgvector for point-intelligence
+  point-intelligence-db:
+    image: pgvector/pgvector:pg16
+    container_name: point-intelligence-db
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: indexer
+      POSTGRES_PASSWORD: indexer
+      POSTGRES_DB: siteindex
+    volumes:
+      - intelligence_pgdata:/var/lib/postgresql/data
+      - ./point-intelligence/sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - point_network
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "indexer", "-d", "siteindex"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Point Crawler Service (crawl + embed pipeline with API)
+  point-intelligence:
+    build:
+      context: ./point-intelligence
+      dockerfile: Dockerfile
+    container_name: point-intelligence
+    ports:
+      - "8000:8000"
+    environment:
+      DB_DSN: postgresql://indexer:indexer@point-intelligence-db:5432/siteindex
+      START_URL: https://www.dgterritorio.gov.pt
+      ALLOWED_DOMAIN: dgterritorio.gov.pt
+      FOLLOW_EXTERNAL: "True"
+      EXTERNAL_MAX_DEPTH: "1"
+      CRAWL_LOG_LEVEL: INFO
+      INTELLIGENCE_INTERNAL_KEY: dev-internal-key
+      EMBEDDING_MODEL: intfloat/multilingual-e5-base
+      LLM_PROVIDER: mistral
+      LLM_BASE_URL: https://api.mistral.ai/v1
+      LLM_MODEL: mistral-small-latest
+      LLM_MAX_TOKENS: "1024"
+      LLM_TEMPERATURE: "0.1"
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      point-intelligence-db:
+        condition: service_healthy
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: point-redis
+    ports:
+      - "6380:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - point_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Prometheus - Metrics Collection
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: point-prometheus
+    expose:
+      - "9090"
+    volumes:
+      - ./point-infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./point-infra/prometheus/alerts.yml:/etc/prometheus/alerts.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+      - '--web.enable-lifecycle'
+      - '--web.external-url=https://localhost/prometheus'
+      - '--web.route-prefix=/'
+    networks:
+      - point_network
+    restart: unless-stopped
+
+  # Grafana - Metrics Visualization
+  grafana:
+    image: grafana/grafana:10.2.2
+    container_name: point-grafana
+    expose:
+      - "3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=https://localhost/grafana
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+    volumes:
+      - ./point-infra/grafana/provisioning:/etc/grafana/provisioning
+      - ./point-infra/grafana/dashboards:/var/lib/grafana/dashboards
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - point_network
+    restart: unless-stopped
+
+  # Loki - Log Aggregation System
+  loki:
+    image: grafana/loki:3.0.0
+    container_name: point-loki
+    expose:
+      - "3100"
+    volumes:
+      - ./point-infra/loki/loki-config.yml:/etc/loki/local-config.yaml
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - point_network
+    restart: unless-stopped
+
+  # Promtail - Log Collector
+  promtail:
+    image: grafana/promtail:3.0.0
+    container_name: point-promtail
+    volumes:
+      - ./point-infra/promtail/promtail-config.yml:/etc/promtail/config.yml
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    networks:
+      - point_network
+    restart: unless-stopped
+
+  # PoInT Auth Server (Custom Keycloak with providers and themes)
+  # Custom Docker image that includes:
+  # - Autenticação.Gov OAuth2 implicit flow provider
+  # - PoInT branded themes
+  # - Pre-configured for PoInT platform
+  point-auth-server:
+    build:
+      context: ./point-auth-server
+      dockerfile: Dockerfile
+    image: point-auth-server:latest
+    container_name: point-auth-server
+    command: start-dev --proxy-headers=xforwarded --log-level=DEBUG --features=declarative-ui --spi-user-provider=jpa-encrypted
+    expose:
+      - "8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: changeme
+      KC_HOSTNAME_URL: https://localhost/auth
+      KC_HOSTNAME_ADMIN_URL: https://localhost/auth
+      KC_HTTP_ENABLED: true
+      KC_HEALTH_ENABLED: true
+      KC_METRICS_ENABLED: true
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_LOG_LEVEL: DEBUG
+      KC_PII_ENCKEY: CHANGE_ME
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - point_network
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  # Point Integration Service (Spring Boot)
+  point-integration-service:
+    build:
+      context: ./point-integration-service
+      dockerfile: Dockerfile
+    container_name: point-integration-service
+    expose:
+      - "8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/point
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: changeme
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_CACHE_TYPE: redis
+      # Backend accepts tokens from both realms (frontend and backoffice)
+      # issuer-uri MUST match the 'iss' claim in JWT tokens (what the browser sees via nginx)
+      # jwk-set-uri can use internal Docker hostname for backend to fetch public keys
+      # Note: For backoffice, we use point-backoffice realm
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: https://localhost/auth/realms/point-backoffice
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://point-auth-server:8080/auth/realms/point-backoffice/protocol/openid-connect/certs
+      KEYCLOAK_AUTH_SERVER_URL: https://localhost/auth
+      # Internal URL for JWK fetching (inside Docker network)
+      KEYCLOAK_INTERNAL_URL: http://point-auth-server:8080/auth
+      KEYCLOAK_REALM: point-backoffice
+      KEYCLOAK_RESOURCE: point-backoffice
+      # Crawler Service Configuration (for /api/intelligence public proxy)
+      INTELLIGENCE_API_BASE_URL: http://point-intelligence:8000
+      INTELLIGENCE_INTERNAL_KEY: dev-internal-key
+      RNDG_TEST_ALERTS_ENABLED: "true"
+      TRANSLATION_PROVIDER: "deepl"
+      DEEPL_API_KEY: "CHANGE_ME"
+      MISTRAL_API_KEY: "CHANGE_ME"
+      OTP_DUMMY_MODE: "true"
+      # InteliGT API credentials (OAuth client_id / client_secret)
+      INTELLIGT_API_USERNAME: "point"
+      INTELLIGT_API_PASSWORD: "CHANGE_ME"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      point-auth-server:
+        condition: service_healthy
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Point Web (Next.js Data Visualization)
+  point-web:
+    build:
+      context: ./point-web
+      dockerfile: Dockerfile
+      args:
+        # Note: baseURL should NOT include /api because API paths already include it
+        NEXT_PUBLIC_API_BASE_URL: https://localhost
+        NEXT_PUBLIC_USE_KEYCLOAK: "true"
+        NEXT_PUBLIC_KEYCLOAK_URL: https://localhost/auth
+        NEXT_PUBLIC_KEYCLOAK_REALM: point-frontend
+        NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: point-web
+    container_name: point-web
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      # Note: baseURL should NOT include /api because API paths already include it
+      NEXT_PUBLIC_API_BASE_URL: https://localhost
+      # Server-side calls (getServerSideProps, translation overrides, etc.) run inside
+      # this container, where "https://localhost" resolves to itself, not the nginx
+      # gateway. Use Docker-internal DNS so those fetches reach the API directly.
+      INTERNAL_API_URL: http://point-integration-service:8081
+      NEXT_PUBLIC_USE_KEYCLOAK: "true"
+      NEXT_PUBLIC_KEYCLOAK_URL: https://localhost/auth
+      NEXT_PUBLIC_KEYCLOAK_REALM: point-frontend
+      NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: point-web
+      # Umami analytics — injected into config.json at container start by docker-entrypoint.sh
+      # Leave UMAMI_WEBSITE_ID unset (or empty) to disable analytics tracking
+      UMAMI_URL: https://localhost/umami
+      UMAMI_WEBSITE_ID: "6cbb1263-f817-4b0b-a6f0-4544a10db6e8"
+      INTELLIGENCE_INTERNAL_URL: http://point-intelligence:8000
+      INTELLIGENCE_INTERNAL_KEY: dev-internal-key
+    depends_on:
+      point-integration-service:
+        condition: service_healthy
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Point Backoffice (Next.js Admin Portal)
+  point-backoffice:
+    build:
+      context: ./point-backoffice
+      dockerfile: Dockerfile
+      args:
+        # Note: baseURL should NOT include /api because API paths already include it
+        NEXT_PUBLIC_API_BASE_URL: https://localhost
+        NEXT_PUBLIC_USE_KEYCLOAK: "true"
+        NEXT_PUBLIC_KEYCLOAK_URL: https://localhost/auth
+        NEXT_PUBLIC_KEYCLOAK_REALM: point-backoffice
+        NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: point-backoffice
+        NEXT_PUBLIC_BASE_PATH: /backoffice
+    container_name: point-backoffice
+    expose:
+      - "3001"
+    environment:
+      NODE_ENV: production
+      # Note: baseURL should NOT include /api because API paths already include it
+      NEXT_PUBLIC_API_BASE_URL: https://localhost
+      NEXT_PUBLIC_USE_KEYCLOAK: "true"
+      NEXT_PUBLIC_KEYCLOAK_URL: https://localhost/auth
+      NEXT_PUBLIC_KEYCLOAK_REALM: point-backoffice
+      NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: point-backoffice
+      NEXT_PUBLIC_BASE_PATH: /backoffice
+      INTELLIGENCE_INTERNAL_URL: http://point-intelligence:8000
+      INTELLIGENCE_INTERNAL_KEY: dev-internal-key
+    depends_on:
+      point-integration-service:
+        condition: service_healthy
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Drupal CMS (Headless CMS for FAQ and content management)
+  # Accessible via https://localhost/drupal
+#  drupal:
+#    build:
+#      context: ./drupal
+#      dockerfile: Dockerfile
+#    container_name: point-drupal
+#    expose:
+#      - "80"
+#    environment:
+#      # Database configuration (PostgreSQL)
+#      DRUPAL_DB_HOST: postgres
+#      DRUPAL_DB_PORT: 5432
+#      DRUPAL_DB_NAME: drupal
+#      DRUPAL_DB_USER: postgres
+#      DRUPAL_DB_PASSWORD: changeme
+#      # Admin credentials for automatic installation
+#      DRUPAL_ADMIN_USER: admin
+#      DRUPAL_ADMIN_PASS: admin123
+#      # Reverse proxy configuration
+#      DRUPAL_BASE_PATH: /drupal
+#      DRUPAL_BASE_URL: https://localhost/drupal
+#      REVERSE_PROXY_IPS: 127.0.0.1,172.16.0.0/12,10.0.0.0/8
+#    volumes:
+#      - drupal_modules:/var/www/html/web/modules
+#      - drupal_profiles:/var/www/html/web/profiles
+#      - drupal_themes:/var/www/html/web/themes
+#      - drupal_sites:/var/www/html/web/sites
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#    networks:
+#      - point_network
+#    restart: unless-stopped
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "https://localhost/drupal/user/login"]
+#      interval: 30s
+#      timeout: 10s
+#      retries: 5
+#      start_period: 90s
+
+  # Creates the umami database if it doesn't exist.
+  # Runs on every `docker compose up` so it works even when the postgres volume already exists.
+  umami-db-init:
+    image: postgres:16-alpine
+    container_name: point-umami-db-init
+    environment:
+      PGPASSWORD: changeme
+    command: >
+      sh -c "psql -h postgres -U postgres -tc
+      \"SELECT 1 FROM pg_database WHERE datname = 'umami'\" | grep -q 1
+      || psql -h postgres -U postgres -c 'CREATE DATABASE umami'"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - point_network
+    restart: "no"
+
+  # Umami - Privacy-first Analytics
+  umami:
+    # Build from source so BASE_PATH=/umami is baked in at compile time.
+    # BASE_PATH is a Next.js build-time variable — it cannot be set at runtime
+    # in a pre-built standalone image.
+    build:
+      context: ./point-infra/umami
+      args:
+        UMAMI_VERSION: v3.0.3
+        BASE_PATH: /umami
+        DATABASE_TYPE: postgresql
+    container_name: point-umami
+    expose:
+      - "3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:changeme@postgres:5432/umami
+      APP_SECRET: changeme-umami-secret-32chars-min
+    depends_on:
+      umami-db-init:
+        condition: service_completed_successfully
+    networks:
+      - point_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/umami/api/heartbeat || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  drupal_modules:
+    driver: local
+  drupal_profiles:
+    driver: local
+  drupal_themes:
+    driver: local
+  drupal_sites:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  loki_data:
+    driver: local
+  intelligence_pgdata:
+    driver: local
+
+
+networks:
+  point_network:
+    driver: bridge
+

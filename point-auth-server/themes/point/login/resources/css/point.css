@@ -1,0 +1,572 @@
+/* PoInT Keycloak Theme – Split-Panel Layout */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* Ágora Primary Colors */
+  --primary-50:  #e6f2ff;
+  --primary-100: #b3d9ff;
+  --primary-200: #80bfff;
+  --primary-300: #4da6ff;
+  --primary-400: #1a8cff;
+  --primary-500: #0073e6;
+  --primary-600: #005bb3;
+  --primary-700: #004380;
+  --primary-800: #002b4d;
+  --primary-900: #001829;
+
+  /* Neutral */
+  --neutral-50:  #f7f8fa;
+  --neutral-100: #eaecf0;
+  --neutral-200: #d0d5dd;
+  --neutral-300: #98a2b3;
+  --neutral-500: #667085;
+  --neutral-700: #344054;
+  --neutral-900: #101828;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Roboto', system-ui, sans-serif !important;
+  background: #fff !important;
+}
+
+/* ── Split Layout ── */
+.kc-split-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Left: Brand Panel ── */
+.kc-brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 42%;
+  min-width: 320px;
+  background: var(--primary-800);
+  padding: 3rem 3rem 2.5rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle geometric overlay */
+.kc-brand-panel::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.kc-brand-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+.kc-brand-top { position: relative; z-index: 1; }
+
+.kc-brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.kc-brand-center {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.kc-brand-name {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.kc-brand-desc {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1.25rem;
+}
+
+.kc-brand-tagline {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+  max-width: 30ch;
+}
+
+.kc-brand-bottom {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.kc-brand-institution {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Right: Form Panel ── */
+.kc-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neutral-50);
+  padding: 3rem 2rem;
+  overflow-y: auto;
+}
+
+.kc-form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Form Header ── */
+#kc-page-title {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: var(--neutral-900) !important;
+  margin-bottom: 0.375rem !important;
+  text-align: left !important;
+}
+
+.instruction {
+  color: var(--neutral-500) !important;
+  font-size: 0.9rem !important;
+  text-align: left !important;
+  margin-bottom: 2rem !important;
+}
+
+/* ── Form Groups ── */
+.form-group {
+  margin-bottom: 1.25rem !important;
+}
+
+label {
+  font-weight: 500 !important;
+  color: var(--neutral-700) !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0.375rem !important;
+  display: inline-block !important;
+}
+
+/* Keycloak renders required-field asterisk as bare text sibling of label.
+   Use flexbox on the label wrapper so the asterisk stays on the same line. */
+.kc-label-wrapper {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 0.25rem !important;
+  margin-bottom: 0.375rem !important;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+.form-control {
+  width: 100% !important;
+  padding: 0.65rem 0.875rem !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.5 !important;
+  color: var(--neutral-900) !important;
+  background-color: #fff !important;
+  border: 1px solid var(--neutral-200) !important;
+  border-radius: 0.5rem !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+  font-family: 'Roboto', system-ui, sans-serif !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+.form-control:focus {
+  outline: none !important;
+  border-color: var(--primary-500) !important;
+  box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.12) !important;
+}
+
+/* ── Options row (remember me + forgot password) ── */
+.form-group.login-pf-settings {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#kc-form-options { display: flex; align-items: center; }
+
+.checkbox label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-weight: 400 !important;
+  color: var(--neutral-500) !important;
+  font-size: 0.875rem !important;
+  cursor: pointer;
+}
+
+.checkbox input[type="checkbox"] {
+  width: 1rem !important;
+  height: 1rem !important;
+  accent-color: var(--primary-600) !important;
+}
+
+#kc-form-options a,
+#kc-info a,
+.login-pf-page a {
+  color: var(--primary-600) !important;
+  text-decoration: none !important;
+  font-size: 0.875rem !important;
+  transition: color 0.15s !important;
+}
+
+#kc-form-options a:hover,
+#kc-info a:hover,
+.login-pf-page a:hover {
+  color: var(--primary-700) !important;
+  text-decoration: underline !important;
+}
+
+/* ── Submit Button ── */
+#kc-login,
+#kc-form-buttons input[type="submit"],
+.btn-primary,
+input[type="submit"].btn-primary {
+  width: 100% !important;
+  background-color: var(--primary-700) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s !important;
+  margin-top: 0.5rem !important;
+  font-family: 'Roboto', system-ui, sans-serif !important;
+  letter-spacing: 0.01em !important;
+}
+
+#kc-login:hover, #kc-form-buttons input[type="submit"]:hover, .btn-primary:hover, input[type="submit"].btn-primary:hover {
+  background-color: var(--primary-800) !important;
+}
+
+#kc-login:active, #kc-form-buttons input[type="submit"]:active, .btn-primary:active, input[type="submit"].btn-primary:active {
+  background-color: var(--primary-900) !important;
+}
+
+/* ── Alert Messages ── */
+.alert {
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  margin-bottom: 1.5rem !important;
+  font-size: 0.875rem !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.5rem !important;
+}
+
+.alert-error, .alert-danger {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  color: #991b1b !important;
+}
+
+.alert-warning {
+  background-color: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  color: #92400e !important;
+}
+
+.alert-success {
+  background-color: #f0fdf4 !important;
+  border: 1px solid #bbf7d0 !important;
+  color: #166534 !important;
+}
+
+.alert-info {
+  background-color: var(--primary-50) !important;
+  border: 1px solid var(--primary-200) !important;
+  color: var(--primary-800) !important;
+}
+
+/* ── Registration / Info ── */
+#kc-info {
+  margin-top: 1.75rem !important;
+  text-align: center !important;
+  color: var(--neutral-500) !important;
+  font-size: 0.875rem !important;
+}
+
+/* ── Social Providers ── */
+#kc-social-providers {
+  margin-top: 1.75rem;
+}
+
+/* "ou" styled divider */
+.kc-social-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.kc-social-divider::before,
+.kc-social-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--neutral-200);
+}
+
+.kc-social-divider span {
+  font-size: 0.8125rem;
+  color: var(--neutral-500);
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+#kc-social-providers ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* OAuth-style provider button */
+.kc-social-provider-btn {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  background: #fff !important;
+  border: 1.5px solid var(--neutral-200) !important;
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+  text-decoration: none !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+  cursor: pointer;
+}
+
+.kc-social-provider-btn:hover {
+  border-color: var(--primary-700) !important;
+  box-shadow: 0 0 0 3px rgba(0, 67, 128, 0.10) !important;
+}
+
+/* Left icon section */
+.kc-social-provider-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  background: var(--neutral-50);
+  border-right: 1.5px solid var(--neutral-200);
+  font-size: 1.25rem;
+  color: var(--primary-700);
+  padding: 0.875rem 0;
+  transition: background 0.15s;
+}
+
+.kc-social-provider-btn:hover .kc-social-provider-icon {
+  background: var(--neutral-100);
+}
+
+/* Autenticação.GOV icon — white SVG on government blue */
+.kc-social-provider-icon--autgov {
+  background: #1a3f7a !important;
+  border-right-color: #16346a !important;
+}
+
+.kc-social-provider-btn:hover .kc-social-provider-icon--autgov {
+  background: #163572 !important;
+}
+
+.kc-social-autgov-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.kc-social-provider-initial {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-700);
+}
+
+/* Right text section */
+.kc-social-provider-name {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
+  color: var(--neutral-900) !important;
+  text-align: center;
+  font-family: 'Roboto', system-ui, sans-serif !important;
+  align-content: center;
+}
+
+/* ── Language Switcher ── */
+.kc-locale-select-wrapper {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.kc-locale-select {
+  width: 100%;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--neutral-200);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-family: 'Roboto', system-ui, sans-serif;
+  color: var(--neutral-700);
+  background-color: #fff;
+  cursor: pointer;
+  appearance: auto;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.kc-locale-select:hover  { border-color: var(--primary-400); }
+.kc-locale-select:focus  {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.12);
+}
+
+/* ── TOTP Setup ── */
+.kc-totp-steps {
+  list-style: decimal !important;
+  padding-left: 1.25rem !important;
+  margin-bottom: 1.75rem !important;
+  color: var(--neutral-700) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+}
+
+.kc-totp-steps li {
+  margin-bottom: 0.25rem;
+}
+
+.kc-totp-qr-container {
+  display: flex !important;
+  justify-content: center !important;
+  padding: 1.5rem !important;
+  background: #fff !important;
+  border: 1px solid var(--neutral-200) !important;
+  border-radius: 0.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.kc-totp-qr {
+  width: 200px !important;
+  height: 200px !important;
+  object-fit: contain !important;
+}
+
+.kc-totp-manual-section {
+  margin-bottom: 1.5rem !important;
+}
+
+.kc-totp-manual-label {
+  font-size: 0.8125rem !important;
+  color: var(--neutral-500) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.kc-totp-manual-code {
+  font-family: 'Courier New', monospace !important;
+  font-size: 1rem !important;
+  letter-spacing: 2px !important;
+  color: var(--neutral-900) !important;
+  background: var(--neutral-50) !important;
+  border: 1px solid var(--neutral-200) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  word-break: break-all !important;
+  text-align: center !important;
+}
+
+.kc-totp-apps-label {
+  font-size: 0.8125rem !important;
+  color: var(--neutral-500) !important;
+  margin-bottom: 0.375rem !important;
+}
+
+.kc-totp-apps {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.5rem 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+}
+
+.kc-totp-apps li {
+  font-size: 0.75rem !important;
+  color: var(--neutral-700) !important;
+  background: var(--neutral-50) !important;
+  border: 1px solid var(--neutral-200) !important;
+  border-radius: 1rem !important;
+  padding: 0.25rem 0.75rem !important;
+}
+
+/* OTP code input — center aligned, larger */
+#kc-otp-login-form input[name="otp"],
+#kc-totp-settings-form input[name="totp"] {
+  text-align: center !important;
+  letter-spacing: 4px !important;
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .kc-split-layout { flex-direction: column; }
+
+  .kc-brand-panel {
+    width: 100%;
+    min-width: unset;
+    flex-direction: row;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .kc-brand-panel::before, .kc-brand-panel::after { display: none; }
+
+  .kc-brand-center { padding: 0; flex: 1; }
+  .kc-brand-name   { font-size: 1.75rem; margin-bottom: 0.125rem; }
+  .kc-brand-desc   { font-size: 0.875rem; margin-bottom: 0; }
+  .kc-brand-tagline, .kc-brand-bottom { display: none; }
+  .kc-brand-logo   { height: 36px; }
+
+  .kc-form-panel { padding: 2rem 1.25rem; align-items: flex-start; }
+}
+

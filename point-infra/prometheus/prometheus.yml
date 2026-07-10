@@ -1,0 +1,58 @@
+# Prometheus Configuration for PoInT Platform
+# Scrapes metrics from Spring Boot Actuator endpoints
+
+global:
+  scrape_interval: 15s # Scrape targets every 15 seconds
+  evaluation_interval: 15s # Evaluate rules every 15 seconds
+  external_labels:
+    monitor: 'point-monitor'
+    environment: 'development'
+
+# Alertmanager configuration (optional - uncomment if using Alertmanager)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - alertmanager:9093
+
+# Load rules once and periodically evaluate them
+rule_files:
+  - 'alerts.yml'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Spring Boot Integration Service
+  - job_name: 'point-integration-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ['point-integration-service:8081']
+        labels:
+          application: 'point-integration-service'
+          environment: 'development'
+
+  # PostgreSQL Exporter (optional - requires postgres_exporter)
+  # - job_name: 'postgres'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+
+  # Redis Exporter (optional - requires redis_exporter)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
+
+  # Keycloak Authentication Server (using legacy observability interface)
+  - job_name: 'keycloak'
+    metrics_path: '/auth/metrics'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['keycloak:8080']
+        labels:
+          application: 'keycloak'
+          environment: 'development'
+

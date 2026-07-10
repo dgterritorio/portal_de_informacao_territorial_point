@@ -1,0 +1,29 @@
+# Maven
+providers/*/target/
+providers/*/.mvn/
+providers/*/mvnw
+providers/*/mvnw.cmd
+
+# Documentation
+*.md
+!README.md
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+

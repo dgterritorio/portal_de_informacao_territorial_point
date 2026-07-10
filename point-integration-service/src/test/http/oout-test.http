@@ -1,0 +1,11 @@
+###
+GET https://ootu.dgterritorio.gov.pt/olap/cube/new_observatorio/members/indicator?&depth=1
+
+###
+GET https://ootu.dgterritorio.gov.pt/olap/cube/new_observatorio/fact/520
+
+###
+GET https://ootu.dgterritorio.gov.pt/olap/api/v1/indicators/ai?id=506&year=2021&location=gg_concelhos
+
+###
+GET https://ootu.dgterritorio.gov.pt/olap/cube/new_observatorio/facts?cut=indicator:21&pagesize=1

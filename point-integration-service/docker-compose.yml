@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: point-rest-db
+    environment:
+      POSTGRES_DB: point
+      POSTGRES_USER: point
+      POSTGRES_PASSWORD: point
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - point-network
+
+  point-rest:
+    build: .
+    container_name: point-rest-api
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/point
+      SPRING_DATASOURCE_USERNAME: point
+      SPRING_DATASOURCE_PASSWORD: point
+    depends_on:
+      - postgres
+    networks:
+      - point-network
+
+volumes:
+  postgres_data:
+
+networks:
+  point-network:
+    driver: bridge
+

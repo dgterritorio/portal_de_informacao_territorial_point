@@ -1,0 +1,1249 @@
+{
+  "common": {
+    "language": "Language",
+    "portuguese": "Português",
+    "english": "English",
+    "loading": "Loading...",
+    "error": "Error",
+    "search": "Search",
+    "close": "Close",
+    "cancel": "Cancel",
+    "viewAll": "View all results",
+    "noResults": "No results",
+    "tryAgain": "Please try again later"
+  },
+  "home": {
+    "title": "Territorial Information Portal",
+    "subtitle": "Welcome to the Direcção-Geral do Território",
+    "tagline": "Explore the Territorial Information Portal",
+    "exploreMap": "Explore Interactive Map",
+    "loadingIndicators": "Loading indicators...",
+    "errorLoadingIndicators": "Error loading indicators",
+    "errorLoadingIndicatorsMessage": "Unable to load Observatory indicators. Please try again later.",
+    "viewAllIndicators": "View all indicators"
+  },
+  "direction": {
+    "mainTitle": "How can we help you?",
+    "mainSubtitle": "Select the area that best matches your needs",
+    "selectCategory": "Select a category",
+    "chooseOption": "Choose an option",
+    "externalLink": "External link",
+    "internalLink": "Internal page",
+    "explore": "Explore",
+    "searchLabel": "Search field for systems and platforms",
+    "searchPlaceholder": "What are you looking for?",
+    "filterPlaceholder": "Filter results...",
+    "searchResults": "Search results",
+    "noResults": "No results found",
+    "close": "Close",
+    "noCategories": "No categories available",
+    "allCategories": "Clear results",
+    "viewCategories": "View categories",
+    "viewAllCategories": "View all categories",
+    "hideCategories": "Hide categories",
+    "viewLessCategories": "View less",
+    "showingResults": "Showing {count} results",
+    "quickResults": "Quick Results",
+    "catalogResultsHeader": "Recommended results",
+    "catalogResultsDescription": "Suggested resources based on your search",
+    "crawlerResults": "Other results on DGT websites",
+    "crawlerResultsDescription": "Relevant pages found on the DGT website",
+    "externalSource": "External",
+    "seeMoreResults": "See more results",
+    "searching": "Searching...",
+    "paginationPage": "Page {current} of {total}",
+    "paginationPrevious": "Previous",
+    "paginationNext": "Next",
+    "personaSelector": {
+      "label": "I am a",
+      "description": "Select your profile to see relevant information",
+      "personas": {
+        "PUBLIC": "Citizen",
+        "BUSINESS": "Professional",
+        "GOVERNMENT": "Government Agent",
+        "RESEARCHER": "Researcher",
+        "EDUCATION": "Student/Educator"
+      },
+      "descriptions": {
+        "PUBLIC": "General information for citizens",
+        "GOVERNMENT": "Resources for public entities professionals",
+        "RESEARCHER": "Data and tools for research",
+        "BUSINESS": "Technical information for professionals",
+        "EDUCATION": "Educational and academic resources"
+      },
+      "clearSelection": "Clear selection"
+    },
+    "filters": {
+      "title": "Filters",
+      "selectAll": "All",
+      "clearAll": "Clear",
+      "tipoConteudo": "Content type",
+      "sistemaFonte": "Source system",
+      "ambitoTerritorial": "Territorial scope",
+      "temas": "Themes",
+      "publicoAlvo": "Target audiences",
+      "persona": {
+        "label": "Profile",
+        "placeholder": "Select profile",
+        "PUBLIC": "Citizen",
+        "GOVERNMENT": "Government Agent",
+        "RESEARCHER": "Researcher",
+        "BUSINESS": "Professional",
+        "EDUCATION": "Student/Educator"
+      },
+      "category": {
+        "label": "Category",
+        "placeholder": "Select category",
+        "CADASTRO": "Cadastre",
+        "CARTOGRAFIA": "Cartography",
+        "ORDENAMENTO_TERRITORIO": "Territorial Planning",
+        "SNIG": "SNIG",
+        "SMOS": "SMOS",
+        "FOTOGRAFIA_AEREA": "Aerial Photography",
+        "GEODESIA": "Geodesy",
+        "SNIT": "SNIT",
+        "CARTOGRAFIA_ANTIGA": "Historical Cartography",
+        "DGT": "DGT",
+        "APA": "APA",
+        "MERA_COMUNICACAO_PREVIA": "Prior Communication",
+        "FORA_AMBITO_DGT": "Outside DGT Scope",
+        "OUTROS": "Others"
+      },
+      "label": {
+        "label": "Type",
+        "placeholder": "Select type"
+      }
+    },
+    "categories": {
+      "mapsGeo": {
+        "title": "Maps and Geospatial",
+        "description": "Access maps, geographic data and visualization services"
+      },
+      "territorialData": {
+        "title": "Territorial Data",
+        "description": "Access data and statistics about the territory"
+      },
+      "statistics": {
+        "title": "Statistical Data",
+        "description": "Access territorial, demographic and economic statistics"
+      },
+      "planning": {
+        "title": "Territorial Planning",
+        "description": "Consult master plans, regional plans and management instruments"
+      },
+      "services": {
+        "title": "Services and Licensing",
+        "description": "Information on services, licensing and cadastre"
+      },
+      "urbanism": {
+        "title": "Urbanism and Construction",
+        "description": "Information on licensing, cadastre and regulations"
+      },
+      "environment": {
+        "title": "Environment and Natura",
+        "description": "Protected areas, Natura 2000 Network and environmental assessment"
+      },
+      "documentation": {
+        "title": "Documentation and Legislation",
+        "description": "Territorial legislation, technical standards and publications"
+      }
+    },
+    "suggest": {
+      "recommendedResults": "Recommended PoInT results",
+      "platformsAndServices": "Platforms and services",
+      "frequentQuestions": "Frequent questions / needs",
+      "noSuggestions": "No results",
+      "noResultsTitle": "No results",
+      "noResultsDescription": "No results were found for \"{query}\". Try searching with different terms.",
+      "viewAllResults": "View all results",
+      "searchDgtSites": "Also search DGT pages and sites"
+    },
+    "tabs": {
+      "todos": "All",
+      "plataformas": "Platforms",
+      "apis": "APIs",
+      "indicadores": "Indicators",
+      "documentos": "Documents",
+      "ajuda": "Help",
+      "web": "Web"
+    },
+    "expanded": {
+      "noResultsForCategory": "No results for this category",
+      "closeResults": "Close results",
+      "helpBoxTitle": "Don't know where to start?",
+      "helpBoxSubtitle": "Click on a topic:",
+      "howToReadTitle": "How to read the results?",
+      "howToReadText": "Each card shows a resource or service from PoInT. Click \"View on map\" or \"Open resource\" to access.",
+      "sectionsTitle": "What you'll find in each section",
+      "sectionPlataformas": "Interactive tools and viewers to explore geographic data.",
+      "sectionApis": "Web services and APIs for integration and programmatic data access.",
+      "sectionWeb": "Relevant web pages and content found through semantic search."
+    },
+    "card": {
+      "verNoMapa": "View on map",
+      "descarregar": "Download",
+      "metadados": "Metadata",
+      "apiService": "API / service",
+      "documentacao": "Documentation",
+      "abrirRecurso": "Open resource",
+      "linkAConfirmar": "Link to be confirmed",
+      "useEstRecursoPara": "Use this resource for:",
+      "recomendadoPeloPoInT": "Result recommended by PoInT"
+    },
+    "options": {
+      "snig": {
+        "title": "SNIG - National Geographic Information System",
+        "description": "Access the main SNIG portal with geographic data catalog"
+      },
+      "mapViewer": {
+        "title": "Interactive Map Viewer",
+        "description": "Explore interactive maps with thematic layers of Portugal"
+      },
+      "geoCatalog": {
+        "title": "Geographic Data Catalog",
+        "description": "Search and download official geographic data"
+      },
+      "ootu": {
+        "title": "OOTU - Territorial Planning and Urbanism Observatory",
+        "description": "Indicators and statistics on territorial planning"
+      },
+      "territorialStats": {
+        "title": "Territorial Statistics",
+        "description": "Statistical data on land use and territory"
+      },
+      "demographicIndicators": {
+        "title": "Demographic Indicators",
+        "description": "Population, density and other demographic indicators"
+      },
+      "pdm": {
+        "title": "PDM - Municipal Master Plans",
+        "description": "Consult the master plans of Portuguese municipalities"
+      },
+      "prot": {
+        "title": "PROT - Regional Territorial Planning Plans",
+        "description": "Access regional planning plans"
+      },
+      "igt": {
+        "title": "Territorial Management Instruments",
+        "description": "Consult all territorial management instruments"
+      },
+      "licensing": {
+        "title": "Urban Licensing",
+        "description": "Information on licensing processes"
+      },
+      "cadastre": {
+        "title": "Property Cadastre",
+        "description": "Consult cadastral and property information"
+      },
+      "natura2000": {
+        "title": "Natura 2000 Network",
+        "description": "Classified areas of the Natura 2000 Network"
+      },
+      "protectedAreas": {
+        "title": "Protected Areas",
+        "description": "Consult protected and conservation areas"
+      },
+      "legislation": {
+        "title": "Territorial Legislation",
+        "description": "Access legislation on territorial planning"
+      },
+      "technicalNorms": {
+        "title": "Technical Standards",
+        "description": "Consult technical standards and specifications"
+      },
+      "publications": {
+        "title": "DGT Publications",
+        "description": "Access publications and technical documents"
+      }
+    }
+  },
+  "map": {
+    "title": "Interactive Map",
+    "subtitle": "Explore geospatial data from Portugal",
+        "pageTitle": "PoInT | Geospatial Information",
+    "pageDescription": "Explore geographic and territorial data of Portugal through the interactive map",
+    "heroDescription": "VMapasPT is Portugal's official geoportal providing integrated geographic information. Explore interactive maps, thematic layers and locate yourself within the national territory.",
+    "exploreOnMapasPT": "Explore on VMapasPT",
+    "exploreAllViewers": "Explore all Viewers",
+    "categories": "Categories",
+    "layers": "Layers",
+    "search": "Search location...",
+    "searchPlaceholder": "Search SNIG geographic data...",
+    "selectCategory": "Select a category to view on the map",
+    "clickCategory": "Click on a category to view on the map",
+    "noResults": "No results found",
+    "loading": "Loading map...",
+    "error": "Error loading map",
+    "searchResults": "Search Results",
+    "closeButton": "Close",
+    "relatedLinks": "Related Links",
+    "backToSearchResults": "Back to Search Results",
+    "backToResults": "Back to results",
+    "viewOnSnig": "View on SNIG portal",
+    "resultsCount": "{count} results",
+    "paginationPage": "Page {current} of {total}",
+    "paginationPrevious": "Previous",
+    "paginationNext": "Next",
+    "loadMore": "Load more",
+    "loadingMore": "Loading...",
+    "expandMap": "Expand Map",
+    "contractMap": "Contract Map",
+    "openInMapasPT": "Open in VMapasPT",
+    "close": "Close",
+    "officialData": "Official data",
+    "officialDataText": "from the National Geographic Information System (SNIG) and other official sources",
+    "interactive": "Interactive",
+    "wmsLayerInfo": "WMS Layer Information",
+    "availableLayers": "Available Layers",
+    "layerName": "Layer Name",
+    "layerTitle": "Title",
+    "layerDescription": "Description",
+    "queryable": "Queryable",
+    "notQueryable": "Not Queryable",
+    "geographicExtent": "Geographic Extent",
+    "west": "West",
+    "east": "East",
+    "south": "South",
+    "north": "North",
+    "supportedCrs": "Supported Coordinate Systems",
+    "availableStyles": "Available Styles",
+    "defaultStyle": "Default Style",
+    "loadingWmsLayer": "Loading WMS layer...",
+    "wmsLoadError": "Unable to load WMS layers. The service may be unavailable.",
+    "wmsRetry": "Retry",
+    "resultDetails": "Result Details",
+    "cswMetadata": "Metadata Record",
+    "loadingMetadata": "Loading metadata...",
+    "errorLoadingMetadata": "Error Loading Metadata",
+    "limitedMetadata": "Limited Metadata Available",
+    "limitedMetadataDesc": "The metadata document could not be fully parsed. Check the browser console for details.",
+    "abstract": "Abstract",
+    "identifiers": "Identifiers",
+    "fileIdentifier": "File Identifier",
+    "identifier": "Identifier",
+    "keywords": "Keywords",
+    "rights": "Rights and Restrictions",
+    "resourceType": "Resource Type",
+    "format": "Format",
+    "language": "Language",
+    "dates": "Dates",
+    "creation": "Creation",
+    "publication": "Publication",
+    "revision": "Revision",
+    "contacts": "Contacts",
+    "organization": "Organization",
+    "role": "Role",
+    "email": "Email",
+    "onlineResources": "Online Resources",
+    "clickToViewMetadata": "Click to view metadata",
+    "clickToViewOnMap": "Click to view on map",
+    "noMetadataAvailable": "No metadata available",
+    "linkTypeWmsService": "WMS Service",
+    "linkTypeWfsService": "WFS Service",
+    "linkTypeMetadataCsw": "Metadata Record (CSW)",
+    "linkTypeCatalogCsw": "Catalog Service (CSW)",
+    "linkTypeGeoportal": "Visualizer / Open Data",
+    "linkTypePdf": "PDF Document",
+    "linkTypeXml": "XML Document",
+    "linkTypeJson": "JSON Document",
+    "linkTypeExternal": "External Link",
+    "linkType": {
+      "wmsService": "WMS Service",
+      "wfsService": "WFS Service",
+      "cswMetadata": "Metadata Record (CSW)",
+      "cswCatalog": "Catalog Service (CSW)",
+      "geoportal": "Visualizer / Open Data",
+      "pdfDocument": "PDF Document",
+      "xmlDocument": "XML Document",
+      "jsonDocument": "JSON Document",
+      "externalLink": "External Link"
+    },
+    "category": {
+      "administrative": {
+        "name": "Administrative Divisions",
+        "description": "Administrative boundaries of Portugal",
+        "districts": "Districts",
+        "municipalities": "Municipalities",
+        "parishes": "Parishes"
+      },
+      "landUse": {
+        "name": "Land Use",
+        "description": "Land occupation and use",
+        "urban": "Urban Areas",
+        "agriculture": "Agricultural Areas",
+        "forest": "Forest Areas"
+      },
+      "infrastructure": {
+        "name": "Infrastructure",
+        "description": "Transport and service networks",
+        "roads": "Road Network",
+        "railways": "Railway Network",
+        "airports": "Airports",
+        "ports": "Ports"
+      },
+      "environment": {
+        "name": "Environment",
+        "description": "Protected areas and natural resources",
+        "protectedAreas": "Protected Areas",
+        "natura2000": "Natura 2000 Network",
+        "waterBodies": "Water Bodies",
+        "coastal": "Coastal Zone"
+      },
+      "demographics": {
+        "name": "Demographics",
+        "description": "Population and social statistics",
+        "populationDensity": "Population Density",
+        "ageGroups": "Age Groups",
+        "education": "Education"
+      },
+      "economy": {
+        "name": "Economy",
+        "description": "Economic activities and employment",
+        "employment": "Employment",
+        "companies": "Companies",
+        "gdp": "Regional GDP"
+      },
+      "planning": {
+        "name": "Territorial Planning",
+        "description": "Plans and territorial management instruments",
+        "pdm": "PDM - Municipal Master Plans",
+        "prot": "PROT - Regional Plans",
+        "pip": "PIP - Intermunicipal Plans"
+      },
+      "hazards": {
+        "name": "Risks and Disasters",
+        "description": "Risk and vulnerability areas",
+        "floods": "Flood Zones",
+        "fires": "Fire Risk",
+        "seismic": "Seismic Risk",
+        "coastalErosion": "Coastal Erosion"
+      }
+    },
+    "filterPanel": "Quick Search",
+    "filterPanelTitle": "Quick Search",
+    "filterPanelRecordsLabel": "records",
+    "filterByCategory": "What?",
+    "filterByRegion": "Where?",
+    "clearFilter": "Clear",
+    "clearAllFilters": "Clear all filters",
+    "loadingRegions": "Loading regions...",
+    "noRegionsFound": "No regions found",
+    "collapseFilters": "Hide filters",
+    "expandFilters": "Show filters",
+    "saveView": "Save View",
+    "viewSaved": "View saved to profile!",
+    "viewNamePlaceholder": "View name...",
+    "pointSearchLabel": "PoInt geographic data search field",
+    "pointSearchPlaceholder": "Search PoInt geographic data...",
+    "pointSearchResults": "Results",
+    "pointSearchLoading": "Searching...",
+    "clearSearch": "Clear search",
+    "pointSearchFullHint": "Didn't find what you're looking for?",
+    "pointSearchFullHintAction": "Search in the map",
+    "pointSearchFullHintTooltip": "This search shows only a curated selection of datasets. For a full search, use the SNIG search panel available inside the map below.",
+    "pointSearchViewInSnig": "View record in SNIG"
+  },
+  "dimensions": {
+    "topicCat": "Thematic Categories",
+    "inspireThemeURI": "INSPIRE Themes",
+    "s101": "RNDG Categories",
+    "orgName": "Organizations",
+    "keyword": "Keywords",
+    "resourceType": "Resource Types",
+    "orgNameSNIG": "Organizations",
+    "sourceCatalog": "Source Catalog",
+    "createDateYear": "Creation Year",
+    "format": "Format",
+    "spatialRepresentationType": "Spatial Representation Type",
+    "maintenanceAndUpdateFrequency": "Maintenance and Update Frequency",
+    "status": "Status",
+    "resolution": "Resolution",
+    "geoDescCode": "Geographic Description Code",
+    "cartografia": "Cartography",
+    "geographicCoverageDesc": "Geographic Coverage",
+    "resolutionRange": "Resolution Range",
+    "dataPolicy": "Data Policy",
+    "openServiceType": "Open Service Type",
+    "dataType": "Data Type",
+    "dataFormat": "Data Format",
+    "type": "Type"
+  },
+  "search": {
+    "title": "Search Results",
+    "placeholder": "Search territorial data...",
+    "locateLabel": "Locate on Map",
+    "locatePlaceholder": "Search for a place or toponym...",
+    "showDataSearch": "Data Search",
+    "locateNoResults": "No locations found",
+    "whatLabel": "What?",
+    "whereLabel": "Where?",
+    "whatPlaceholder": "Ex: Cartography, PDM...",
+    "wherePlaceholder": "Ex: Viana do Castelo...",
+    "searchButton": "Search",
+    "searching": "Searching...",
+    "searchingData": "Searching geographic data...",
+    "results": "results",
+    "result": "Result",
+    "noResults": "No results found",
+    "tryDifferentTerms": "Try using different terms",
+    "tryDifferentTermsFor": "Try searching with different terms for",
+    "errorSearching": "Error searching",
+    "errorSearchingMessage": "An error occurred while searching. Please try again.",
+    "searchError": "Search error",
+    "viewAllResults": "View all results",
+    "paginationPage": "Page {current} of {total}",
+    "paginationPrevious": "Previous",
+    "paginationNext": "Next",
+    "backToMap": "Back to Map",
+    "searchingFor": "Searching for:",
+    "in": "in",
+    "found": "Found",
+    "page": "Page",
+    "of": "of",
+    "pageTitle": "Search Results - Territorial Information Portal | PoInT",
+    "pageDescription": "Geographic data search results",
+    "advancedSearch": "Advanced Search",
+    "advancedSearchDescription": "Refine your search with thematic filters and specific criteria",
+    "filtersActive": "Filters Active",
+    "clearFilters": "Clear Filters",
+    "activeFilters": "Active Filters",
+    "activeFilterSingular": "Active Filter",
+    "showFilters": "Show Filters",
+    "hideFilters": "Hide Filters",
+    "filterByCategory": "Filter by Category",
+    "filterByRegion": "Filter by Region",
+    "regionGroupCountry": "Country",
+    "regionGroupNuts1": "Regions (NUTS I)",
+    "regionGroupNuts2": "Sub-regions (NUTS II)",
+    "loadingRegions": "Loading regions...",
+    "subcategoriesLabel": "Subcategories",
+    "themeFilter": "Theme",
+    "allThemes": "All themes",
+    "entityFilter": "Responsible Entity",
+    "allEntities": "All entities",
+    "coverageFilter": "Geographic Coverage",
+    "allCoverages": "All coverages",
+    "dataTypeFilter": "Data Type",
+    "allDataTypes": "All types",
+    "formatFilter": "Format",
+    "allFormats": "All formats",
+    "licenseFilter": "License",
+    "allLicenses": "All licenses",
+    "dateRangeFilter": "Update Period",
+    "dateFrom": "From",
+    "dateTo": "To",
+    "typeFilter": "Type",
+    "typePlaceholder": "Ex: dataset, service...",
+    "keywordsFilter": "Keywords",
+    "keywordsPlaceholder": "Ex: cartography, environment...",
+    "viewOnMap": "View on map",
+    "viewOnMapasPt": "Open on VMapasPT",
+    "close": "Close",
+    "description": "Description",
+    "metadata": "Metadata",
+    "geometryType": "Geometry Type",
+    "resourceType": "Resource Type",
+    "organization": "Organization",
+    "lastModified": "Last Modified",
+    "keywords": "Keywords",
+    "relatedLinks": "Related Links",
+    "link": "Link",
+    "clickToViewOnMap": "Click to view on map",
+    "languageFilter": "Language",
+    "languagePlaceholder": "Ex: pt, en...",
+    "applyFilters": "Apply Filters",
+    "autoDetected": "auto",
+    "giveFeedback": "Evaluate Search"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to the most common questions about the PoInT portal",
+    "pageTitle": "PoInT | FAQ",
+    "pageDescription": "Frequently asked questions about the Territorial Information Portal",
+    "allCategories": "All",
+    "loading": "Loading frequently asked questions...",
+    "error": "Error loading questions",
+    "errorMessage": "Unable to load frequently asked questions. Please try again later.",
+    "noQuestions": "No questions available at the moment.",
+    "tryAgain": "Try again",
+    "emptyState": "No questions found for this category.",
+    "emptyStateMessage": "Try selecting another category or come back later.",
+    "helpSection": {
+      "title": "Didn't find the answer you were looking for?",
+      "description": "If you have a question that is not answered here, please contact us.",
+      "contactButton": "Contact Support"
+    }
+  },
+  "footer": {
+    "title": "PoInT",
+    "subtitle": "Territorial Information Portal",
+    "dataSources": "Data Sources",
+    "dataSourcesText": "INE, Pordata, DGTerritório (SNIG)",
+    "government": "Portuguese Republic",
+    "governmentText": "Ágora System - 2025",
+    "help": "Help",
+    "faq": "Frequently Asked Questions (FAQ)",
+    "fundingPartners": "Funding and Partners",
+    "fundingDisclaimer": "Project co-financed by the European Union through the Recovery and Resilience Plan (PRR) under NextGenerationEU.",
+    "copyright": "© DGT 2026 All rights reserved.",
+    "about": "About",
+    "contact": "Contact",
+    "contacts": "Contacts",
+    "privacy": "Privacy",
+    "terms": "Terms of Use",
+    "poweredBy": "Powered by",
+    "whistleblowing": "Whistleblowing Channel",
+    "usageConditions": "Terms of Use",
+    "dataProtection": "Personal Data Protection Policy",
+    "accessibility": "Accessibility",
+    "newsletter": "Subscribe to the e-DGT newsletter",
+    "portalIfama": "Portal iFama"
+  },
+  "header": {
+    "logoHomeLink": "Go to homepage",
+    "home": "Home",
+    "map": "Maps",
+    "observatorio": "Indicators",
+    "faq": "FAQ",
+    "search": "Search",
+    "routing": "Routing",
+    "help": "Help",
+    "manuals": "User Manuals and Guides",
+    "elearning": "E-Learning Courses",
+    "epsgcodes": "EPSG Codes",
+    "systems": "Information Systems",
+    "content": "Content",
+    "snigDescription": "National Geographic Information System",
+    "mapasptDescription": "Portugal Maps Platform",
+    "dgterritorioDescription": "Directorate-General for Territory",
+    "dgt": "DGT",
+    "dgtWhoWeAre": "Who we are",
+    "dgtOrganicStructure": "Internal Structure",
+    "dgtManagementTools": "Management Tools",
+    "dgtLegislation": "Legislation",
+    "dgtDocumentation": "Documentation & Information",
+    "dgtCommunication": "Communication",
+    "dgtHistory": "History & Heritage",
+    "activities": "Activities",
+    "activitiesLandUse": "Land Use Planning",
+    "activitiesLandscape": "Landscape",
+    "activitiesCities": "Cities",
+    "activitiesCadastre": "Cadastre",
+    "activitiesGeodesy": "Geodesy",
+    "activitiesCartography": "Cartography",
+    "activitiesResearch": "Research",
+    "activitiesRegulation": "Regulation",
+    "systemsInfo": "Information Systems",
+    "directAreas": "Direct Areas",
+    "openData": "Data Center",
+    "visualizers": "Visualizers",
+    "store": "Store",
+    "contacts": "Contacts",
+    "contactForm": "Contact Form",
+    "talkToUs": "Talk to us",
+    "news": "News"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "profile": "Profile",
+    "myProfile": "My Profile",
+    "searchHistory": "Search History",
+    "recentSearches": "Recent Searches",
+    "noSearchHistory": "No searches yet",
+    "searchedOn": "Searched on",
+    "viewOnMap": "View on Map",
+    "clearHistory": "Clear History",
+    "marksAsRead": "Marks as Read",
+    "noMessages": "You have no messages",
+    "selectMessage": "Select a message to view details",
+    "viewLink": "View Link",
+    "backToProfile": "Back to Profile",
+    "deleteMessage": "Delete",
+    "deleted": "Message deleted",
+    "selectMessages": "Select messages",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "deleteSelected": "Delete Selected",
+    "deleteAll": "Delete All",
+    "confirmDeleteAll": "Are you sure you want to delete all messages? This action cannot be undone.",
+    "confirmDeleteSelected": "Are you sure you want to delete {count} selected message(s)? This action cannot be undone.",
+    "deletedCount": "{count} message(s) deleted",
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    }
+  },
+  "observatorio": {
+    "title": "Territory Observatory",
+    "indicators": "Indicators",
+    "population": "Population",
+    "area": "Area",
+    "density": "Density",
+    "municipalities": "Municipalities",
+    "parishes": "Parishes",
+    "viewDetails": "View details"
+  },
+  "observatorioPage": {
+    "pageTitle": "PoInT | Territorial Indicators",
+    "subtitle": "Explore territorial indicators from Portugal",
+    "heading": "Observatory Indicators",
+    "subheading": "Explore and visualize the territorial indicators from the Observatory for Territorial Planning and Urbanism.",
+    "selectIndicator": "Select an indicator",
+    "searchIndicators": "Search indicators...",
+    "geographyLevel": "Geography level",
+    "timePeriod": "Reference period",
+    "chartType": "Chart type",
+    "bar": "Bar",
+    "pie": "Pie",
+    "line": "Line",
+    "topN": "Show top",
+    "all": "All",
+    "loading": "Loading...",
+    "loadingIndicators": "Loading indicators...",
+    "loadingData": "Loading data...",
+    "errorLoadingIndicators": "Error loading indicators",
+    "errorLoadingData": "Error loading indicator data",
+    "noDataForGeoLevel": "No data available for this indicator at the selected geographic level.",
+    "noData": "No data available for this selection.",
+    "retry": "Retry",
+    "source": "Source",
+    "unit": "Unit",
+    "period": "Period",
+    "calcMethod": "Calculation method",
+    "variables": "Variables",
+    "geographies": "Available geographies",
+    "description": "Description",
+    "viewAllIndicators": "View all indicators",
+    "indicatorDetails": "Indicator details",
+    "value": "Value",
+    "name": "Name",
+    "compareWith": "Compare with",
+    "noComparison": "No comparison",
+    "compareLabel": "Comparison",
+    "addIndicator": "Add indicator",
+    "removePanel": "Remove panel",
+    "selectYears": "Select years",
+    "grouped": "Grouped",
+    "horizontal": "Horizontal",
+    "area": "Area",
+    "scatter": "Scatter",
+    "indicators": "indicators",
+    "panelsActive": "active panels",
+    "emptyDashboard": "Empty dashboard",
+    "emptyDashboardHint": "Add indicators to start exploring territorial data.",
+    "noResults": "No results",
+    "filterByTag": "Filter by category",
+    "alreadyAdded": "Already added",
+    "searchMunicipality": "Search municipality...",
+    "filterMunicipality": "Type to filter municipalities",
+    "clearSelection": "Clear",
+    "maxPanels": "Max. 5 indicators reached",
+    "exportCsv": "Export CSV",
+    "printPanel": "Print",
+    "metadataSection": "Indicator Information",
+    "observations": "Observations",
+    "lastUpdate": "Last update",
+    "producer": "Producer",
+    "saveDashboard": "Save",
+    "saved": "Saved",
+    "wmsDescription": "This indicator provides WMS layers that can be visualised on the Map.",
+    "wmsOpenInMap": "Open in Map",
+    "wmsNoLinks": "No WMS layers available.",
+    "viewOnObservatorio": "View on Observatório",
+    "exploreOnOotu": "Explore on OOTU",
+    "aiAnalysis": "AI Analysis",
+    "symbol": "Unit",
+    "precisionLabel": "Precision",
+    "backToIndicators": "Back to indicators",
+    "heroDescription": "The OOTU promotes the systematic monitoring and evaluation of territorial dynamics and the territorial management system. Explore the available indicators here and visit the OOTU portal for more information.",
+    "search": "search",
+    "searchPlaceholder": "Search by name or code...",
+    "table": {
+      "headerId": "ID",
+      "headerName": "Name",
+      "headerValue": "Value",
+      "headerUnit": "Unit",
+      "headerTrend": "±"
+    },
+    "noIndicatorsFound": "No indicators found",
+    "pagination": {
+      "previous": "← previous",
+      "page": "pg",
+      "of": "of",
+      "results": "results",
+      "next": "next →"
+    },
+    "hero": {
+      "title": "Territorial Observatory",
+      "indicatorsAvailable": "indicators available"
+    },
+    "panel": {
+      "indicator": "indicator ·",
+      "close": "Close panel",
+      "values": "values",
+      "latest": "latest",
+      "variation": "variation",
+      "vsPrevious": "vs. previous",
+      "noData": "no data",
+      "evolution": "evolution",
+      "noTimeSeries": "no time series",
+      "metadata": "tendency",
+      "unit": "unit",
+      "series": "series",
+      "trend": "trend",
+      "trendIncreasing": "↑ increasing",
+      "trendDecreasing": "↓ decreasing",
+      "description": "description",
+      "loadingDescription": "loading...",
+      "noDescriptionAvailable": "Description not available",
+      "recentRecords": "recent records",
+      "availableAfterMigration": "available after OOTU migration",
+      "openInObservatorio": "Open in Observatório →",
+      "tabOverview": "Overview",
+      "tabAi": "AI",
+      "tabData": "Data",
+      "aiAnalysis": "AI analysis",
+      "aiRefYear": "reference year",
+      "noAiAvailable": "AI analysis not available",
+      "year": "year",
+      "location": "location group",
+      "noYears": "No years available",
+      "noLocations": "No locations available",
+      "selectYearFirst": "Select a year first",
+      "export": "export",
+      "downloadCsv": "Download CSV",
+      "exportHint": "Select a year and location to export records as CSV"
+    },
+    "savedTitle": "My saved indicators",
+    "savedEmpty": "No indicators saved yet",
+    "filter": {
+      "onlySaved": "Saved only"
+    },
+    "saveIndicator": "Save indicator",
+    "removeIndicator": "Remove from saved",
+    "loginToSave": "Log in to save indicators"
+  },
+  "stats": {
+    "total": "Total",
+    "average": "Average",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "change": "Change",
+    "growth": "Growth",
+    "decline": "Decline"
+  },
+  "feedback": {
+    "title": "Search Evaluation",
+    "searchedFor": "Searched for",
+    "resultsFound": "results found",
+    "foundQuestion": "Did you find what you were looking for?",
+    "yes": "Yes",
+    "no": "No",
+    "partially": "Partially",
+    "satisfactionQuestion": "How satisfied are you with the results?",
+    "veryDissatisfied": "Very dissatisfied",
+    "verySatisfied": "Very satisfied",
+    "suggestionsQuestion": "Do you have any suggestions to improve the search?",
+    "suggestionsPlaceholder": "Share your suggestions, comments or difficulties encountered...",
+    "optional": "optional",
+    "cancel": "Cancel",
+    "submit": "Submit Evaluation",
+    "submitting": "Submitting...",
+    "successTitle": "Thank you for your feedback!",
+    "successMessage": "Your evaluation has been successfully recorded and will help improve the portal.",
+    "giveFeedback": "Evaluate Search",
+    "searchQuery": "Search Query",
+    "resultsFoundLabel": "Results Found",
+    "foundWhatLookingFor": "Found what looking for",
+    "satisfactionLabel": "Satisfaction",
+    "satisfactionVeryDissatisfied": "Very Dissatisfied",
+    "satisfactionDissatisfied": "Dissatisfied",
+    "satisfactionNeutral": "Neutral",
+    "satisfactionSatisfied": "Satisfied",
+    "satisfactionVerySatisfied": "Very Satisfied",
+    "userComments": "User Comments",
+    "loginRequired": "Authentication required",
+    "loginRequiredDescription": "You need to sign in to submit an evaluation.",
+    "loginToFeedback": "Sign in"
+  },
+  "snig": {
+    "pageTitle": "PoInT | SNIG",
+    "pageDescription": "National Geographic Information System — collaborative infrastructure for sharing, searching and accessing geographic information.",
+    "fullName": "National Geographic Information System",
+    "description": "SNIG is a collaborative infrastructure that enables sharing, searching and accessing geographic information through the National Register of Geographic Data.",
+    "nav": {
+      "rndg": "National Register of Geographic Data",
+      "partilhar": "Share geographic information",
+      "geoportal": "Visualizer",
+      "portal": "SNIG Portal",
+      "saberMais": "Learn more about SNIG"
+    }
+  },
+  "snic": {
+    "pageTitle": "PoInT | SNIC",
+    "pageDescription": "National Cadastral Information System — access to land registry and cadastral information services.",
+    "fullName": "National Cadastral Information System",
+    "description": "SNIC supports the execution, integration and maintenance of the land registry in Portugal, providing consultation and management services for cadastral property information.",
+    "nav": {
+      "portal": "SNIC Portal",
+      "pesquisaPredios": "Search registered properties",
+      "snic": "National Cadastral Information System",
+      "cartaCadastral": "Cadastral map",
+      "consultaPublica": "Public consultation",
+      "tecnicosCadastro": "Cadastral technicians",
+      "execucaoSimples": "Simple execution of land registry",
+      "integracaoCadastro": "Land registry integration",
+      "conservacaoCadastro": "Land registry conservation",
+      "atosNegociosJuridicos": "Legal acts and transactions regarding registered properties",
+      "apoioDecisaoFracionamento": "Decision support on subdivision",
+      "entidadesCadastroPredialColetivas": "Corporate Land Registry Entities",
+      "entidadesFormadorasCadastro": "Land Registry Training Entities"
+    }
+  },
+  "smos": {
+    "pageTitle": "PoInT | SMOS",
+    "pageDescription": "Land Occupation Monitoring System — cartographic information for territorial monitoring using space technologies and AI.",
+    "fullName": "Land Occupation Monitoring System",
+    "description": "SMOS is an innovative system designed to produce and provide cartographic information for territorial monitoring, using space technologies and artificial intelligence.",
+    "nav": {
+      "sobreSmos": "About SMOS",
+      "produtos": "Products",
+      "visualizadores": "Viewers",
+      "academia": "SMOS Academy",
+      "biblioteca": "Library",
+      "contactos": "Contacts and FAQ"
+    }
+  },
+  "ootu": {
+    "pageTitle": "PoInT | OOTU",
+    "pageDescription": "Observatory for Territorial Planning and Urbanism — monitoring and assessment of territorial dynamics.",
+    "fullName": "Observatory for Territorial Planning and Urbanism",
+    "description": "OOTU promotes the systematic monitoring and assessment of territorial dynamics and the territorial management system, providing indicators, publications and initiatives.",
+    "nav": {
+      "observatorio": "The Observatory",
+      "indicadores": "Territorial indicators system",
+      "iniciativas": "Initiatives",
+      "publicacoes": "Publications",
+      "redes": "Networks"
+    }
+  },
+  "bdnc": {
+    "pageTitle": "PoInT | BDNC",
+    "pageDescription": "Base de Dados Nacional de Cartografia — access to official topographic mapping and geographic data of Portugal.",
+    "fullName": "Base de Dados Nacional de Cartografia",
+    "description": "The National Cartographic Database (BDNC) provides nationwide coverage of official, certified topographic maps that can be used for a variety of purposes.",
+    "nav": {
+      "portal": "BDNC Portal",
+      "cartografia": "DGT Cartography",
+      "dadosAbertos": "Open Data",
+      "publicacoes": "Publications and documentation",
+      "geoportal": "Visualizer"
+    }
+  },
+  "intergeopt": {
+    "pageTitle": "PoInT | InterGeoPT",
+    "pageDescription": "InterGeoPT — geographic interoperability platform for integration of territorial data and services.",
+    "fullName": "Geographic Interoperability Platform",
+    "description": "InterGeoPT is the geographic interoperability platform that promotes the integration and sharing of territorial data and services between public and private organisations.",
+    "nav": {
+      "portal": "DGT Portal",
+      "interoperabilidade": "Geographic interoperability",
+      "dadosAbertos": "Open Data",
+      "visualizadores": "Viewers",
+      "loja": "DGT Store"
+    }
+  },
+  "snit": {
+    "pageTitle": "PoInT | SNIT",
+    "pageDescription": "National Territorial Information System — access to territorial management instruments, geoportal and collaborative platforms.",
+    "fullName": "National Territorial Information System",
+    "description": "SNIT is the information system that provides access to Territorial Management Instruments in force in Portugal, offering consultation, visualisation and submission services for territorial data.",
+    "nav": {
+      "igt": "Territorial Management Instruments in Progress",
+      "igtRen": "TMI and National Ecological Reserve",
+      "geoportal": "visualizer",
+      "plantaLocalizacao": "Location Plan",
+      "plantaSobreposicoes": "Overlay Plan",
+      "pcgt": "Collaborative Territorial Management Platform (PCGT)",
+      "saigt": "Automatic TMI Submission (SAIGT)",
+      "siAugi": "Illegal Urban Areas (si.AUGI)"
+    }
+  },
+  "chat": {
+    "title": "Virtual Assistant",
+    "subtitle": "How can we help?",
+    "placeholder": "Type your message...",
+    "send": "Send",
+    "minimize": "Minimize",
+    "close": "Close",
+    "online": "Online",
+    "offline": "Offline",
+    "typingIndicator": "Typing...",
+    "welcomeMessage": "Hello! How can I help you today?",
+    "startConversation": "Start conversation",
+    "endConversation": "End conversation",
+    "newMessage": "New message",
+    "poweredBy": "Powered by",
+    "sources": "Sources",
+    "errorMessage": "Sorry, I was unable to process your question. Please try again later."
+  },
+  "news": {
+    "title": "News",
+    "noNews": "No news available at the moment",
+    "error": "Error loading news",
+    "viewAll": "View all news",
+    "backToList": "Back to news",
+    "subtitle": "Latest news and communications",
+    "close": "Close",
+    "readOriginal": "Read full article",
+    "carousel": "Featured news",
+    "prev": "Previous article",
+    "next": "Next article"
+  },
+  "ajuda": {
+    "pageTitle": "PoInT | Help",
+    "pageDescription": "Learn how to use the POInT portal to explore maps, observatory data, and more.",
+    "title": "How can we help you?",
+    "subtitle": "Find guides and instructions to make the most of the POInT portal",
+    "contactTitle": "Need more help?",
+    "contactDescription": "If you couldn't find what you were looking for, please contact our support team.",
+    "contactLink": "Contact Support",
+    "contactUrl": "https://www.dgterritorio.gov.pt/contacts",
+    "sections": {
+      "mapa": {
+        "title": "Interactive Map",
+        "items": {
+          "search": {
+            "title": "How to search on the map",
+            "content": "Use the <strong>search bar</strong> at the top of the map to find locations, addresses, or geographic features. The search supports <strong>autocomplete suggestions</strong> as you type. You can also search by coordinates (latitude, longitude) or specific place names. Press <kbd>Enter</kbd> to execute the search or select from the dropdown suggestions."
+          },
+          "filter": {
+            "title": "How to filter map layers",
+            "content": "Click on the <strong>layers button</strong> (icon in map toolbar) to access different map categories and themes. You can <strong>enable or disable</strong> specific layers to customize your view. Use the <strong>category filters</strong> to show or hide related geographic information. Adjust layer <strong>opacity</strong> using the slider for each layer."
+          },
+          "save": {
+            "title": "How to save your favorite locations",
+            "content": "Create a <strong>free account</strong> and log in to save locations and map views to your favorites. Click the <strong>bookmark icon</strong> on any location to save it for quick access later. You can also save the current <strong>map view</strong> (zoom level, center position, visible layers) as a bookmark. Your saved locations can be accessed from your <strong>profile</strong> page."
+          },
+          "navigate": {
+            "title": "How to navigate the map",
+            "content": "Use your mouse to <strong>pan</strong> (click and drag), <strong>zoom</strong> (scroll wheel or +/- buttons), and <strong>rotate</strong> (right-click and drag). On touch devices, use <strong>pinch gestures</strong> to zoom and <strong>swipe</strong> to pan. Click the <strong>compass button</strong> to reset map orientation to north. Use the <strong>fullscreen button</strong> for an expanded view."
+          }
+        }
+      },
+      "observatorio": {
+        "title": "Observatory",
+        "items": {
+          "search": {
+            "title": "How to search indicators",
+            "content": "Use the <strong>search bar</strong> on the Observatory page to find specific indicators. You can search by <strong>indicator name</strong>, <strong>theme</strong>, or <strong>geographic area</strong>. Results are <strong>updated as you type</strong>. Use quotes for exact phrase searches. Click on an indicator to view its detailed information."
+          },
+          "filter": {
+            "title": "How to filter indicators",
+            "content": "Use the <strong>filter options</strong> to narrow down indicators by <strong>theme</strong> (demographics, economy, environment, territorial), <strong>region</strong> (NUTS levels: country, region, district, municipality), and <strong>time period</strong>. Click on the <strong>filter icon</strong> to see available options and <strong>apply multiple filters simultaneously</strong>. Clear filters using the \"Clear all\" button."
+          },
+          "save": {
+            "title": "How to save indicators",
+            "content": "<strong>Register</strong> and log in to save indicators to your personal dashboard. Click the <strong>save/bookmark icon</strong> next to any indicator to add it to your collection. Saved indicators can be <strong>compared</strong> side by side and <strong>analyzed together</strong>. Access your saved indicators from your <strong>profile</strong> page under \"Saved Indicators\"."
+          },
+          "indicators": {
+            "title": "Understanding indicators",
+            "content": "Each indicator includes a <strong>detailed view</strong> with <strong>charts</strong> (line, bar, pie), <strong>maps</strong> (choropleth), and <strong>statistical data</strong> (tables). You can change the <strong>visualization type</strong>, select <strong>different regions</strong>, and <strong>export data</strong> in various formats including <strong>CSV</strong> and <strong>PDF</strong>. Use the <strong>compare</strong> feature to view multiple indicators together."
+          }
+        }
+      },
+      "sistemas": {
+        "title": "Information Systems",
+        "items": {
+          "snig": {
+            "title": "SNIG - National Geographic Information System",
+            "content": "<strong>SNIG</strong> is the national infrastructure for geographic data sharing in Portugal. It provides <strong>access to official geospatial data</strong>, metadata catalog, and web services (WMS, WFS, WCS). Visit the SNIG portal to <strong>explore and download</strong> geographic datasets, view service capabilities, and access technical documentation."
+          },
+          "snit": {
+            "title": "SNIT - National Territorial Information System",
+            "content": "<strong>SNIT</strong> aggregates and disseminates territorial planning information from municipalities and regions. It includes <strong>municipal master plans</strong> (PDM), <strong>regional plans</strong>, and other <strong>planning instruments</strong>. Access it to <strong>consult official planning documents</strong>, view land use classifications, and understand zoning regulations for specific areas."
+          },
+          "snic": {
+            "title": "SNIC - National Cadastral Information System",
+            "content": "<strong>SNIC</strong> provides access to cadastral information and property data. It integrates data from various sources to provide a <strong>comprehensive view of land and property</strong> in Portugal. Use it to <strong>verify property boundaries</strong>, ownership information, and parcel identifiers. Access is available through the dedicated SNIC portal."
+          },
+          "smos": {
+            "title": "SMOS - Land Cover Monitoring System",
+            "content": "<strong>SMOS</strong> provides detailed soil and land use data for Portugal. Access <strong>soil maps</strong>, <strong>land use classifications</strong> (COS, Carta de Uso e Ocupação do Solo), and related geographic information. It is useful for <strong>agricultural</strong>, <strong>environmental</strong>, and <strong>urban planning</strong> purposes. Data can be viewed interactively or downloaded."
+          },
+          "bdnc": {
+            "title": "BDNC - Base de Dados Nacional de Cartografia",
+            "content": "<strong>BDNC</strong> is the framework that organizes and standardizes spatial data in Portugal. It ensures <strong>interoperability</strong> between different geographic datasets and services. Use it to <strong>discover and access</strong> standardized geospatial resources, view metadata, and understand data quality. BDNC compliance ensures data can be shared across different systems."
+          }
+        }
+      },
+      "perfil": {
+        "title": "Profile & Alerts",
+        "items": {
+          "alerts": {
+            "title": "How to configure alerts",
+            "content": "Log in to your account and go to your <strong>profile settings</strong> to configure alerts. You can set up <strong>notifications</strong> for specific indicators, regions, or keywords. Choose how you want to receive alerts: <strong>by email</strong> (with frequency settings: daily, weekly, instant), <strong>by SMS</strong>, or <strong>through the portal</strong> (notification bell icon). Manage active alerts in \"My Alerts\" section."
+          },
+          "configure": {
+            "title": "How to configure your profile",
+            "content": "Access your profile by clicking on your <strong>name or avatar</strong>. You can update your <strong>personal information</strong>, change your <strong>password</strong>, and manage your <strong>preferences</strong>. Set your <strong>preferred language</strong> (Portuguese/English) and <strong>notification settings</strong>. Add a <strong>profile picture</strong> and configure your <strong>privacy settings</strong> to control what information is visible."
+          },
+          "favorites": {
+            "title": "How to manage favorites",
+            "content": "Access your <strong>saved favorites</strong> from your profile page. You can <strong>organize favorites</strong> into collections or folders, add <strong>personal notes</strong> to each item, and <strong>share</strong> collections with others. <strong>Export</strong> your favorites as CSV or PDF. Remove any saved items by clicking the <strong>remove/delete button</strong>. Use <strong>bulk operations</strong> to select and manage multiple items at once."
+          }
+        }
+      },
+      "intelligt": {
+        "title": "InteliGT - Explore Territorial Plan Regulations",
+        "items": {
+          "pesquisar": {
+            "title": "How to use InteliGT",
+            "content": "<strong>InteliGT</strong> provides an intelligent search webservice for <strong>Municipal Master Plans</strong> (PDM) and Territorial Management Instruments. Access the InteliGT page on the portal to start a guided search."
+          },
+          "parametros": {
+            "title": "Search parameters",
+            "content": "Select the <strong>municipality</strong>, the <strong>search area</strong> (e.g. land classification, zoning), and optionally a <strong>keyword</strong> or <strong>date</strong> to refine the PDM query."
+          },
+          "pdm": {
+            "title": "Consult a PDM",
+            "content": "After filling in the parameters, submit the form to obtain the <strong>official PDF document</strong> of the selected municipality PDM, with relevant sections highlighted."
+          }
+        }
+      },
+      "catalogo": {
+        "title": "Charging Points Catalog",
+        "items": {
+          "pesquisar": {
+            "title": "How to search the catalog",
+            "content": "Use the <strong>search bar</strong> on the Catalog page to find charging points by name, tag, or thematic area. Results include detailed information and links to external resources."
+          },
+          "filtrar": {
+            "title": "How to filter the catalog",
+            "content": "Apply <strong>category filters</strong> to narrow results to specific thematic areas. Combine filters with text search to find exactly what you need."
+          }
+        }
+      },
+      "mensagens": {
+        "title": "Messages and Communications",
+        "items": {
+          "receber": {
+            "title": "How to receive and read messages",
+            "content": "Access the <strong>Messages</strong> page on the portal to view communications sent by the PoInT team. Messages are organized by <strong>date</strong> and you can filter them by <strong>status</strong> (read/unread)."
+          },
+          "notificacoes": {
+            "title": "Notifications and alerts",
+            "content": "Configure <strong>custom alerts</strong> in your profile to receive notifications about new indicators, data updates, or changes in areas of interest. You can receive alerts by <strong>email</strong> or <strong>SMS</strong>."
+          }
+        }
+      },
+      "intergeopt": {
+        "title": "InterGeoPT - Interoperability",
+        "items": {
+          "sobre": {
+            "title": "About InterGeoPT",
+            "content": "<strong>InterGeoPT</strong> is an initiative to promote interoperability in geographic information in Portugal. Access the InterGeoPT page to explore resources, standards, and best practices for geospatial data sharing."
+          }
+        }
+      }
+    }
+  },
+  "intelligt": {
+    "pageTitle": "PoInT | InteliGT",
+    "pageDescription": "Explore territorial plan regulations — query PDMs, territorial dynamics and planning rules by municipality.",
+    "fullName": "Explore Territorial Plan Regulations",
+    "description": "InteliGT provides an intelligent search webservice for Municipal Master Plans and Territorial Management Instruments. Select the municipality and search parameters to obtain the official PDF document.",
+    "formTitle": "Guided Search",
+    "formSubtitle": "Select the municipality and query type in the tool below. To obtain regulatory information associated with a specific location, access IntelIGT through the Overlay Analysis tool of the ",
+    "formSubtitleLink": "visualizador mapasPT",
+    "municipio": "Municipality",
+    "municipioPlaceholder": "Select municipality...",
+    "municipioSearch": "Search municipality...",
+    "primeiraComponente": "First question component",
+    "primeiraComponentePlaceholder": "Select search area...",
+    "segundaComponente": "Second question component",
+    "date": "Date",
+    "datePlaceholder": "dd/mm/yyyy",
+    "dateStart": "Start date",
+    "dateEnd": "End date",
+    "keyword": "Keyword",
+    "keywordPlaceholder": "Enter keyword...",
+    "rulesType": "Type of rules",
+    "rulesTypePlaceholder": "Select type of rules...",
+    "submit": "Generate Result",
+    "submitting": "Processing...",
+    "stepAuth": "Authenticating...",
+    "stepRequest": "Sending request...",
+    "stepParsing": "Processing response...",
+    "stepDone": "Done",
+    "resultTitle": "Search Result",
+    "downloadPdf": "Download PDF",
+    "downloadPdfHint": "Dematerialised PDM in PDF format",
+    "noPdfAvailable": "PDF not available for this type of search.",
+    "pesquisaOrientada": "Guided Search",
+    "firstComponent": "First component",
+    "secondComponent": "Second component",
+    "bookmarks": "Found excerpts",
+    "content": "Content",
+    "synonyms": "Synonyms",
+    "relatedConcepts": "Related concepts",
+    "crusSection": "CRUS — Land Use Constraints and Rules",
+    "srupSection": "SRUP — Easements and Public Utility Restrictions",
+    "limitesIgtSection": "LIMITES IGT — Territorial Management Instrument Boundaries",
+    "designacaoPlano": "Plan designation",
+    "designacaoServidao": "Easement designation",
+    "designacaoIgt": "IGT designation",
+    "tipologia": "Typology",
+    "simplification": "Simplification (AI)",
+    "aiMessage": "Information generated with the aid of artificial intelligence",
+    "refinement": "Refinement",
+    "areas": "Areas",
+    "categories": "Categories",
+    "subcategories": "Subcategories",
+    "easements": "Easements",
+    "otherRegimes": "Other Regimes",
+    "noResults": "No results found for the specified parameters.",
+    "errorTitle": "Search error",
+    "errorRetry": "Try again",
+    "requiredField": "Required field",
+    "options": {
+      "pdmConsolidado": "Obtain consolidated PDM",
+      "dinamicasExistentes": "Obtain existing dynamics",
+      "referenciaPdm": "Obtain reference in PDM",
+      "regrasCondicionantes": "Existence of applicable rules and constraints"
+    },
+    "rulesOptions": {
+      "urbanismo": "Urbanism",
+      "ambiente": "Environment",
+      "patrimonio": "Heritage",
+      "servidoes": "Administrative Easements",
+      "ren": "National Ecological Reserve",
+      "ran": "National Agricultural Reserve",
+      "outros": "Other"
+    },
+    "dateHint": {
+      "between": "Interval between two dates",
+      "until": "Up to a specific date (end date only)",
+      "after": "After a specific date (start date only)"
+    },
+    "disclaimer": "The information presented by IntelIGT is for informational purposes and results from the automated processing of available regulatory content. It does not replace consultation of the regulation, plans and other official elements of the PDM in force, available on ",
+    "disclaimerLink": "SNIT",
+    "disclaimerAfter": ", nor does it substitute the pronouncement of the competent entities.",
+    "disclaimerShort": "The information presented is for informational purposes. In case of doubt or discrepancy, the official elements of the PDM in force, available on ",
+    "disclaimerShortLink": "SNIT",
+    "disclaimerShortAfter": ", and the competent entities should be consulted."
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundMessage": "The page you are looking for does not exist or has been moved.",
+    "serverError": "An error occurred",
+    "serverErrorMessage": "A server error occurred. Please try again later.",
+    "goHome": "Back to home"
+  },
+  "phoneDisabled": "Temporarily unavailable",
+  "rndgChannelEmailDisabled": "Email notifications temporarily unavailable",
+  "rndgChannelSmsDisabled": "SMS notifications temporarily unavailable"
+}

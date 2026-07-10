@@ -1,0 +1,45 @@
+### RNDG — Test Alert Notifications
+### Requires: rndg.test-alerts.enabled=true  (RNDG_TEST_ALERTS_ENABLED=true)
+### Requires: ADMIN role in the backoffice Keycloak realm
+
+###
+# Step 1 — Obtain an admin token from Keycloak (backoffice realm).
+# The token is captured automatically into {{authToken}} by the response handler below.
+
+# @name login
+POST {{baseUrl}}/auth/realms/point-backoffice/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+username={{username}}&password={{password}}&client_id=point-backoffice&grant_type=password
+
+> {%
+  client.global.set("authToken", response.body.token ?? response.body.access_token);
+%}
+
+###
+# Step 2a — Fire test alerts for ALL locally stored entries.
+# Use this when you want to verify that every active subscription receives a notification.
+
+POST {{baseUrl}}/api/v1/rndg/test-alerts
+Authorization: Bearer {{authToken}}
+
+###
+# Step 2b — Fire test alerts for specific entries (by UUID).
+# Replace the UUIDs below with real values from your local rndg_catalog_entries table.
+
+POST {{baseUrl}}/api/v1/rndg/test-alerts
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+// Carta do Regime de Uso do Solo - Alenquer
+[
+  "4736f734-bc85-4e59-92db-ebd52722930c"
+]
+
+###
+# Sanity check — confirm the endpoint returns 404 when the feature flag is off.
+# Expects: 404 with { "error": "This endpoint is disabled..." }
+
+POST {{baseUrl}}/api/v1/rndg/test-alerts
+Authorization: Bearer {{authToken}}
+

@@ -1,0 +1,89 @@
+### DGT "Quem Somos" Page JSON:API — Manual Tests
+### Docs: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+###
+### Target page: https://www.dgterritorio.gov.pt/dgt/quem-somos
+###
+### The "Quem somos" (About Us) page maps to a `node--page` resource.
+### Its structured content is made up of two resources:
+###
+###   1. node--page  (the page shell — metadata, title, path alias)
+###      UUID  : dea96413-2ebf-4a6b-bdad-05c41292b564
+###      NID   : 1947
+###      Path  : /dgt/quem-somos
+###      NOTE  : The `body` field is null.  All visible text is rendered by the
+###              Gavias page-builder (field_content_builder).  That builder stores
+###              its data in server-side templates that are NOT exposed by JSON:API,
+###              so only the node metadata (title, path, dates) is available here.
+###
+###   2. node--biografia  (leadership biographies listed on the page)
+###      Fields: title (name), body (HTML bio), field_biografia_datas_ (timeline HTML),
+###              field_ordenacao (display order), field_image (photo file)
+###
+### Filter notes:
+###   - Filtering by `path.alias` is NOT supported on this Drupal instance (returns 500).
+###   - Use a title CONTAINS filter to locate the page programmatically.
+###   - Direct UUID lookup is the preferred, stable approach.
+###
+### IMPORTANT: node--team returns 0 results on this instance and is unrelated to
+###            the "quem-somos" page content.
+
+###
+# 1 — JSON:API Root (discover available resource types)
+#     Verify API reachability and enumerate all content types.
+
+# @name apiRoot
+GET https://www.dgterritorio.gov.pt/jsonapi
+Accept: application/vnd.api+json
+
+###
+# 2 — Find the "Quem somos" page by title (discovery request)
+#     Use this when the UUID is unknown.  Filtering by path.alias is not supported.
+#     Returns the node--page record including path alias, timestamps, and layout flags.
+
+# @name findQuemSomosPageByTitle
+GET https://www.dgterritorio.gov.pt/jsonapi/node/page?filter[title][condition][path]=title&filter[title][condition][operator]=CONTAINS&filter[title][condition][value]=Quem somos&filter[status]=1&fields[node--page]=title,path,created,changed,published_at,field_content_builder
+Accept: application/vnd.api+json
+
+###
+# 3 — Fetch the "Quem somos" page node directly by UUID (canonical request)
+#     Use this stable UUID once discovered.  Returns full node metadata.
+#     Note: body is null — page body is rendered server-side by the Gavias builder.
+
+# @name getQuemSomosPageByUuid
+GET https://www.dgterritorio.gov.pt/jsonapi/node/page/dea96413-2ebf-4a6b-bdad-05c41292b564?fields[node--page]=title,path,created,changed,published_at,langcode,status,field_content_builder
+Accept: application/vnd.api+json
+
+###
+# 4 — List all published biographies (people shown on "quem-somos")
+#     Sorted by field_ordenacao (explicit display order set by editors).
+#     Includes the photo file so callers can build the image URL:
+#       https://www.dgterritorio.gov.pt{{attributes.uri.url}}
+
+# @name listBiografias
+GET https://www.dgterritorio.gov.pt/jsonapi/node/biografia?filter[status]=1&sort=field_ordenacao&include=field_image&fields[node--biografia]=title,body,field_biografia_datas_,field_ordenacao,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 5 — Fetch a single biography by UUID (replace {{biografiaUuid}} with actual ID)
+#     Use this after retrieving the UUID from the list in request 4.
+
+# @name getBiografiaByUuid
+GET https://www.dgterritorio.gov.pt/jsonapi/node/biografia/{{biografiaUuid}}?include=field_image&fields[node--biografia]=title,body,field_biografia_datas_,field_ordenacao,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 6 — Discover node--biografia fields (introspect available attributes)
+#     Fetch one record without field restrictions to see the full schema.
+
+# @name discoverBiografiaFields
+GET https://www.dgterritorio.gov.pt/jsonapi/node/biografia?page[limit]=1
+Accept: application/vnd.api+json
+
+###
+# 7 — Discover node--page fields for the "Quem somos" node (full schema)
+#     Fetch the node without field restrictions to inspect all available attributes
+#     and relationships, including Gavias layout metadata.
+
+# @name discoverQuemSomosPageFields
+GET https://www.dgterritorio.gov.pt/jsonapi/node/page/dea96413-2ebf-4a6b-bdad-05c41292b564
+Accept: application/vnd.api+json

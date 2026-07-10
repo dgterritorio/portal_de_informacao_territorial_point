@@ -1,0 +1,33 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="PointRestApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <option name="ACTIVE_PROFILES" value="local" />
+    <envs>
+      <env name="KEYCLOAK_AUTH_SERVER_URL" value="http://localhost:8180" />
+      <env name="KEYCLOAK_REALM" value="point-backoffice" />
+      <env name="KEYCLOAK_RESOURCE" value="point-backoffice" />
+      <env name="SPRING_DATASOURCE_PASSWORD" value="changeme" />
+      <env name="SPRING_DATASOURCE_URL" value="jdbc:postgresql://postgres:5432/point" />
+      <env name="SPRING_DATASOURCE_USERNAME" value="postgres" />
+      <env name="SPRING_JPA_HIBERNATE_DDL_AUTO" value="update" />
+      <env name="SPRING_PROFILES_ACTIVE" value="local" />
+      <env name="SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI" value="http://localhost:8180/realms/point-backoffice" />
+      <env name="SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI" value="http://keycloak:8080/realms/point-backoffice/protocol/openid-connect/certs" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="point-integration-service" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="pt.gov.dgt.point.rest.PointRestApplication" />
+    <extension name="net.ashald.envfile">
+      <option name="IS_ENABLED" value="false" />
+      <option name="IS_SUBST" value="false" />
+      <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+      <option name="IS_IGNORE_MISSING_FILES" value="false" />
+      <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+      <ENTRIES>
+        <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+      </ENTRIES>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,111 @@
+### DGT News JSON:API — Manual Tests
+### Docs: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+###
+### The DGT public Drupal site (dgterritorio.gov.pt) exposes news articles via
+### JSON:API under the `node--article` resource type. There is NO `node--news`.
+###
+### Field mapping (as configured in cms_slot.field_mapping for dgt-news):
+###   attributes.title                → title
+###   attributes.body.summary        → summary (fallback to body.value)
+###   attributes.body.value          → body (full HTML)
+###   attributes.field_data_do_artigo → date (ISO date string)
+###   attributes.published_at         → publishedAt (ISO-8601 with offset)
+###   attributes.path.alias          → slug (URL alias)
+###   relationships.field_image       → image (file--file relationship)
+###
+### IMPORTANT: The DGT article type uses a direct file relationship (field_image),
+### NOT a media wrapper. The only valid include path is `field_image`.
+### Valid relationship names on node--article: uid, field_image (if present).
+
+### Variables (resolved from http-client.private.env.json):
+###   {{baseUrl}} — e.g. https://prepoint.dgterritorio.gov.pt (stg) or https://pointdev.work (tst)
+
+###
+# 1 — JSON:API Root (discover available resource types)
+#     Useful to verify the API is reachable and enumerate all content types.
+
+# @name apiRoot
+GET https://www.dgterritorio.gov.pt/jsonapi
+Accept: application/vnd.api+json
+
+###
+# 2 — List latest 10 news articles (Portuguese, sorted by created date)
+#     This is the canonical request shape used by GenericCmsService for the dgt-news slot.
+#     Note: field_image is a direct file relationship, not a media wrapper.
+
+# @name listNewsPt
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?sort=-created&page[limit]=10&page[offset]=0&filter[status]=1&filter[langcode]=pt-pt&include=field_image&fields[node--article]=title,body,created,changed,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 3 — List latest 5 news articles (minimal payload, no image includes)
+#     Useful for quick smoke tests or when image URLs are not needed.
+
+# @name listNewsMinimal
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?sort=-created&page[limit]=10&page[offset]=0&filter[status]=1&fields[node--article]=title,created,path
+Accept: application/vnd.api+json
+
+###
+# 4 — Fetch a single article by UUID (replace {{articleUuid}} with actual ID from list response)
+#     Demonstrates how to retrieve a specific article with image relationship.
+
+# @name getArticleByUuid
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article/{{articleUuid}}?include=field_image&fields[node--article]=title,body,created,changed,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 5 — List news with pagination (page 2, 10 per page)
+#     Demonstrates offset-based pagination for larger result sets.
+
+# @name listNewsPage2
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?sort=-created&page[limit]=10&page[offset]=10&filter[status]=1&filter[langcode]=pt-pt&include=field_image&fields[node--article]=title,body,created,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 6 — Filter by date range (articles created in the last 30 days)
+#     Uses Drupal's JSON:API filter syntax for date comparisons.
+
+# @name listNewsRecent
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?sort=-created&page[limit]=10&filter[status]=1&filter[recent][condition][path]=created&filter[recent][condition][operator]=>=&filter[recent][condition][value]=2026-03-01T00:00:00Z&include=field_image&fields[node--article]=title,body,created,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 7 — Fetch article by URL alias (path)
+#     Demonstrates filtering by path.alias to find a specific article by its slug.
+
+# @name getArticleByPath
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?filter[path][condition][path]=path.alias&filter[path][condition][value]=/noticias/example-article-slug&include=field_image&fields[node--article]=title,body,created,path,field_image&fields[file--file]=filename,uri
+Accept: application/vnd.api+json
+
+###
+# 8 — Test via PoInT backend CMS slot endpoint (requires running backend)
+#     This endpoint wraps the DGT JSON:API and applies field mapping + caching + translation.
+
+# @name cmsSlotNewsPt
+GET {{baseUrl}}/api/cms/slots/dgt-news?lang=pt&page=0&size=10
+Accept: application/json
+
+###
+# 9 — Test via PoInT backend CMS slot endpoint (English, triggers translation)
+#     Requests English content; backend will translate PT articles via TranslationPort.
+
+# @name cmsSlotNewsEn
+GET {{baseUrl}}/api/cms/slots/dgt-news?lang=en&page=0&size=10
+Accept: application/json
+
+###
+# 10 — Discover node--article relationships (introspect the resource type)
+#      Returns the field names and relationship names available on node--article.
+
+# @name discoverArticleFields
+GET https://www.dgterritorio.gov.pt/jsonapi/node/article?sort=-created&page[limit]=1
+Accept: application/vnd.api+json
+
+###
+# 11 — Fetch article image file directly (extract image URL from include)
+#      After fetching an article, extract the file URI and prefix with DGT base URL.
+#      Example: https://www.dgterritorio.gov.pt{{fileUri}}
+
+# @name getArticleImage
+GET https://www.dgterritorio.gov.pt/sites/default/files/styles/medium/public/2026-01/example-image.jpg
+Accept: image/webp,image/apng,image/*,*/*;q=0.8

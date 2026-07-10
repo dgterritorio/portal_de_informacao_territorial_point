@@ -1,0 +1,41 @@
+name: Promote Versions
+
+# Removes the "-stage" suffix from all VERSION files on the main branch
+# when a pull request from develop to main is merged.
+#
+# This promotes staging versions to production-ready versions automatically.
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+
+jobs:
+  promote-versions:
+    name: Strip -stage suffix from VERSION files
+    runs-on: ubuntu-latest
+    # Only run when a PR is actually merged AND the source branch is develop
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'develop'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Strip -stage suffix from VERSION files
+        run: |
+          chmod +x scripts/strip-stage-suffix.sh
+          bash scripts/strip-stage-suffix.sh .
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add '**/VERSION'
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: promote VERSION files to production [skip ci]"
+          git push

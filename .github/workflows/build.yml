@@ -1,0 +1,588 @@
+name: Build and Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  # Job 1: Build Spring Boot Backend
+  build-backend:
+    name: Build Integration Service (Spring Boot)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build with Maven
+        working-directory: ./point-integration-service
+        run: mvn clean package -DskipTests
+
+      - name: Run tests with coverage
+        working-directory: ./point-integration-service
+        run: mvn test jacoco:report
+
+      - name: Upload backend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: point-integration-service
+          path: point-integration-service/target/*.jar
+          retention-days: 7
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-report
+          path: point-integration-service/target/site/jacoco/
+          retention-days: 7
+
+  # Job 2: Build Backoffice (Next.js)
+  build-backoffice:
+    name: Build Backoffice (Next.js)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: point-backoffice/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./point-backoffice
+        run: npm ci
+
+      - name: Lint code
+        working-directory: ./point-backoffice
+        run: npm run lint
+
+      - name: Build application
+        working-directory: ./point-backoffice
+        run: npm run build
+
+      - name: Upload backoffice artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: point-backoffice
+          path: |
+            point-backoffice/.next
+            point-backoffice/public
+          retention-days: 7
+
+  # Job 3: Build Web Frontend (Next.js)
+  build-web:
+    name: Build Web Frontend (Next.js)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: point-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./point-web
+        run: npm ci
+
+      - name: Lint code
+        working-directory: ./point-web
+        run: npm run lint
+
+      - name: Type check
+        working-directory: ./point-web
+        run: npm run type-check
+
+      - name: Build application
+        working-directory: ./point-web
+        run: npm run build
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: point-web
+          path: |
+            point-web/.next
+            point-web/public
+          retention-days: 7
+
+  # Job 4: Build Intelligence Service (Python)
+  build-intelligence:
+    name: Build Intelligence Service (Python)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Read Intelligence version
+        id: intelligence-version
+        run: |
+          VERSION=$(cat point-intelligence/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Intelligence version: $VERSION"
+
+      - name: Extract metadata for Intelligence
+        id: meta-intelligence
+        uses: docker/metadata-action@v5
+        with:
+          images: point-intelligence
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.intelligence-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=test
+
+      - name: Build Intelligence Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-intelligence
+          file: ./point-intelligence/Dockerfile
+          push: false
+          tags: ${{ steps.meta-intelligence.outputs.tags }}
+          labels: ${{ steps.meta-intelligence.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Job 5: Build Auth Server (Custom Keycloak)
+  build-auth-server:
+    name: Build Auth Server (Custom Keycloak)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Read Auth Server version
+        id: auth-server-version
+        run: |
+          VERSION=$(cat point-auth-server/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Auth Server version: $VERSION"
+
+      - name: Extract metadata for Auth Server
+        id: meta-auth-server
+        uses: docker/metadata-action@v5
+        with:
+          images: point-auth-server
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.auth-server-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=test
+
+      - name: Build Auth Server Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-auth-server
+          file: ./point-auth-server/Dockerfile
+          push: false
+          tags: ${{ steps.meta-auth-server.outputs.tags }}
+          labels: ${{ steps.meta-auth-server.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Job 6: Build Umami Analytics (Custom Image)
+  build-umami:
+    name: Build Umami Analytics (Custom Image)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Read Umami version
+        id: umami-version
+        run: |
+          VERSION=$(cat point-infra/umami/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Umami version: $VERSION"
+
+      - name: Extract metadata for Umami
+        id: meta-umami
+        uses: docker/metadata-action@v5
+        with:
+          images: point-umami
+          tags: |
+            type=raw,value=${{ steps.umami-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=test
+
+      - name: Build Umami Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-infra/umami
+          file: ./point-infra/umami/Dockerfile
+          push: false
+          tags: ${{ steps.meta-umami.outputs.tags }}
+          labels: ${{ steps.meta-umami.outputs.labels }}
+          build-args: |
+            UMAMI_VERSION=${{ steps.umami-version.outputs.version }}
+            BASE_PATH=/umami
+            DATABASE_TYPE=postgresql
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Job 7: Security Scanning (Vulnerability)
+  security-scan:
+    name: Security Scanning (Trivy)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Populate Maven cache
+        working-directory: ./point-integration-service
+        run: mvn dependency:resolve -DskipTests
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          scanners: 'vuln'
+
+  # Job 8: Build and Push Docker Images to GHCR
+  build-docker:
+    name: Build and Push Docker Images
+    runs-on: ubuntu-latest
+    needs: [build-backend, build-backoffice, build-web, build-intelligence, build-auth-server, build-umami]
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          echo "Disk usage before cleanup:"
+          df -h
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af
+          sudo apt-get clean
+          echo "Disk usage after cleanup:"
+          df -h
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read Backend version
+        id: backend-version
+        run: |
+          VERSION=$(cat point-integration-service/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Backend version: $VERSION"
+
+      - name: Extract metadata for Backend
+        id: meta-backend
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-integration-service
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.backend-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.backend-version.outputs.version }}
+            type=semver,pattern={{major}},value=${{ steps.backend-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Backend Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-integration-service
+          file: ./point-integration-service/Dockerfile
+          push: true
+          tags: ${{ steps.meta-backend.outputs.tags }}
+          labels: ${{ steps.meta-backend.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.backend-version.outputs.version }}
+            BUILD_DATE=${{ fromJSON(steps.meta-backend.outputs.json).labels['org.opencontainers.image.created'] }}
+            VCS_REF=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Read Backoffice version
+        id: backoffice-version
+        run: |
+          VERSION=$(cat point-backoffice/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Backoffice version: $VERSION"
+
+      - name: Extract metadata for Backoffice
+        id: meta-backoffice
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-backoffice
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.backoffice-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.backoffice-version.outputs.version }}
+            type=semver,pattern={{major}},value=${{ steps.backoffice-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Backoffice Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-backoffice
+          file: ./point-backoffice/Dockerfile
+          push: true
+          tags: ${{ steps.meta-backoffice.outputs.tags }}
+          labels: ${{ steps.meta-backoffice.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.backoffice-version.outputs.version }}
+            BUILD_DATE=${{ fromJSON(steps.meta-backoffice.outputs.json).labels['org.opencontainers.image.created'] }}
+            VCS_REF=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Read Web version
+        id: web-version
+        run: |
+          VERSION=$(cat point-web/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Web version: $VERSION"
+
+      - name: Extract metadata for Web
+        id: meta-web
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-web
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.web-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.web-version.outputs.version }}
+            type=semver,pattern={{major}},value=${{ steps.web-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Web Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-web
+          file: ./point-web/Dockerfile
+          push: true
+          tags: ${{ steps.meta-web.outputs.tags }}
+          labels: ${{ steps.meta-web.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.web-version.outputs.version }}
+            BUILD_DATE=${{ fromJSON(steps.meta-web.outputs.json).labels['org.opencontainers.image.created'] }}
+            VCS_REF=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Read Intelligence version
+        id: intelligence-version
+        run: |
+          VERSION=$(cat point-intelligence/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Intelligence version: $VERSION"
+
+      - name: Extract metadata for Intelligence
+        id: meta-intelligence
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-intelligence
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.intelligence-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.intelligence-version.outputs.version }}
+            type=semver,pattern={{major}},value=${{ steps.intelligence-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Intelligence Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-intelligence
+          file: ./point-intelligence/Dockerfile
+          push: true
+          tags: ${{ steps.meta-intelligence.outputs.tags }}
+          labels: ${{ steps.meta-intelligence.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.intelligence-version.outputs.version }}
+            BUILD_DATE=${{ fromJSON(steps.meta-intelligence.outputs.json).labels['org.opencontainers.image.created'] }}
+            VCS_REF=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Read Auth Server version
+        id: auth-server-version
+        run: |
+          VERSION=$(cat point-auth-server/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Auth Server version: $VERSION"
+
+      - name: Extract metadata for Auth Server
+        id: meta-auth-server
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-auth-server
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.auth-server-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.auth-server-version.outputs.version }}
+            type=semver,pattern={{major}},value=${{ steps.auth-server-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Auth Server Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-auth-server
+          file: ./point-auth-server/Dockerfile
+          push: true
+          tags: ${{ steps.meta-auth-server.outputs.tags }}
+          labels: ${{ steps.meta-auth-server.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.auth-server-version.outputs.version }}
+            BUILD_DATE=${{ fromJSON(steps.meta-auth-server.outputs.json).labels['org.opencontainers.image.created'] }}
+            VCS_REF=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Read Umami version
+        id: umami-version
+        run: |
+          VERSION=$(cat point-infra/umami/VERSION)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Umami version: $VERSION"
+
+      - name: Extract metadata for Umami
+        id: meta-umami
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/point-umami
+          tags: |
+            type=raw,value=${{ steps.umami-version.outputs.version }}
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Umami Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./point-infra/umami
+          file: ./point-infra/umami/Dockerfile
+          push: true
+          tags: ${{ steps.meta-umami.outputs.tags }}
+          labels: ${{ steps.meta-umami.outputs.labels }}
+          build-args: |
+            UMAMI_VERSION=${{ steps.umami-version.outputs.version }}
+            BASE_PATH=/umami
+            DATABASE_TYPE=postgresql
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Job 9: Summary
+  build-summary:
+    name: Build Summary
+    runs-on: ubuntu-latest
+    needs: [build-backend, build-backoffice, build-web, build-intelligence, build-auth-server, build-umami, security-scan, build-docker]
+    if: always()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Read versions
+        id: versions
+        run: |
+          echo "backend=$(cat point-integration-service/VERSION)" >> $GITHUB_OUTPUT
+          echo "backoffice=$(cat point-backoffice/VERSION)" >> $GITHUB_OUTPUT
+          echo "web=$(cat point-web/VERSION)" >> $GITHUB_OUTPUT
+          echo "intelligence=$(cat point-intelligence/VERSION)" >> $GITHUB_OUTPUT
+          echo "auth=$(cat point-auth-server/VERSION)" >> $GITHUB_OUTPUT
+          echo "umami=$(cat point-infra/umami/VERSION)" >> $GITHUB_OUTPUT
+
+      - name: Check build status
+        run: |
+          echo "## Build Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Component | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Integration Service | ${{ needs.build-backend.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Backoffice | ${{ needs.build-backoffice.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Web Frontend | ${{ needs.build-web.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Intelligence Service | ${{ needs.build-intelligence.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Auth Server | ${{ needs.build-auth-server.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Umami Analytics | ${{ needs.build-umami.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security Scan | ${{ needs.security-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Docker Images | ${{ needs.build-docker.result }} |" >> $GITHUB_STEP_SUMMARY
+
+          if [ "${{ needs.build-backend.result }}" == "success" ] && \
+             [ "${{ needs.build-backoffice.result }}" == "success" ] && \
+             [ "${{ needs.build-web.result }}" == "success" ] && \
+             [ "${{ needs.build-intelligence.result }}" == "success" ] && \
+             [ "${{ needs.build-auth-server.result }}" == "success" ] && \
+             [ "${{ needs.build-umami.result }}" == "success" ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "✅ All builds completed successfully!" >> $GITHUB_STEP_SUMMARY
+
+            if [ "${{ needs.build-docker.result }}" == "success" ]; then
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "### 🐳 Docker Images Published" >> $GITHUB_STEP_SUMMARY
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "| Image | Tag |" >> $GITHUB_STEP_SUMMARY
+              echo "|-------|-----|" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-integration-service\` | \`${{ steps.versions.outputs.backend }}\` |" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-backoffice\` | \`${{ steps.versions.outputs.backoffice }}\` |" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-web\` | \`${{ steps.versions.outputs.web }}\` |" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-intelligence\` | \`${{ steps.versions.outputs.intelligence }}\` |" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-auth-server\` | \`${{ steps.versions.outputs.auth }}\` |" >> $GITHUB_STEP_SUMMARY
+              echo "| \`ghcr.io/${{ github.repository }}/point-umami\` | \`${{ steps.versions.outputs.umami }}\` |" >> $GITHUB_STEP_SUMMARY
+            fi
+            exit 0
+          else
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "❌ One or more builds failed!" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+

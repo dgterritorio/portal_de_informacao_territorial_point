@@ -1,0 +1,10 @@
+# Playwright auth state (contains session cookies)
+.auth/
+
+# Test outputs
+test-results/
+e2e-report/
+playwright-report/
+
+# Playwright traces
+traces/

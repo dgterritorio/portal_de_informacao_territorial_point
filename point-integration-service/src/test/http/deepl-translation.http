@@ -1,0 +1,94 @@
+### DeepL Translation API — Manual Tests
+### Docs: https://developers.deepl.com/docs/api-reference/translate
+###
+### Variables (resolved from http-client.private.env.json):
+###   {{deeplApiUrl}}  — e.g. https://api-free.deepl.com  (free tier)
+###                        or  https://api.deepl.com       (pro tier)
+###   {{deeplApiKey}}  — your DeepL authentication key
+
+###
+# 1 — Check remaining quota / usage
+#     Useful to verify the key is valid before running translation calls.
+
+# @name usage
+GET {{deeplApiUrl}}/v2/usage
+Authorization: DeepL-Auth-Key {{deeplApiKey}}
+
+###
+# 2 — Translate a single Portuguese text to English (EN-GB)
+
+# @name translateSingleToEnglish
+POST {{deeplApiUrl}}/v2/translate
+Authorization: DeepL-Auth-Key {{deeplApiKey}}
+Content-Type: application/json
+
+{
+  "text": ["Bem-vindo ao portal POiNT de informação geográfica."],
+  "source_lang": "PT",
+  "target_lang": "en"
+}
+
+###
+# 3 — Translate a single Portuguese text to Spanish
+
+# @name translateSingleToSpanish
+POST {{deeplApiUrl}}/v2/translate
+Authorization: DeepL-Auth-Key {{deeplApiKey}}
+Content-Type: application/json
+
+{
+  "text": ["Bem-vindo ao portal POiNT de informação geográfica."],
+  "source_lang": "PT",
+  "target_lang": "ES"
+}
+
+###
+# 4 — Translate a batch of Portuguese texts to English (EN-GB)
+#     Mirrors the exact payload shape used by DeepLTranslationAdapter.translateBatch()
+
+# @name translateBatchToEnglish
+POST {{deeplApiUrl}}/v2/translate
+Authorization: DeepL-Auth-Key {{deeplApiKey}}
+Content-Type: application/json
+
+{
+  "text": [
+    "Mapas Intra-Anuais do Estado da Vegetação",
+    "Carta de Uso e Ocupação do Solo de Portugal Continental",
+    "Modelo Digital de Elevação — resolução 10 metros"
+  ],
+  "source_lang": "PT",
+  "target_lang": "EN-GB"
+}
+
+###
+# 5 — Translate a batch of Portuguese texts to French
+
+# @name translateBatchToFrench
+POST {{deeplApiUrl}}/v2/translate
+Authorization: DeepL-Auth-Key {{deeplApiKey}}
+Content-Type: application/json
+
+{
+  "text": [
+    "Mapas Intra-Anuais do Estado da Vegetação",
+    "Carta de Uso e Ocupação do Solo de Portugal Continental"
+  ],
+  "source_lang": "PT",
+  "target_lang": "FR"
+}
+
+###
+# 6 — Sanity check: expect 403 when an invalid key is supplied
+
+# @name invalidKey
+POST {{deeplApiUrl}}/v2/translate
+Authorization: DeepL-Auth-Key INVALID_KEY
+Content-Type: application/json
+
+{
+  "text": ["teste"],
+  "source_lang": "PT",
+  "target_lang": "EN-GB"
+}
+

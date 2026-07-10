@@ -1,0 +1,54 @@
+###
+http://localhost:8000/search?q=Informação+PDM&k=10
+X-Internal-Key: dev-internal-key
+
+###
+http://localhost:8000/search?q=Ocupção+Solo&k=10
+X-Internal-Key: dev-internal-key
+
+###
+http://localhost:8000/search?q=Onde posso obter informação sobre o solo?&k=10
+X-Internal-Key: dev-internal-key
+
+###
+POST http://localhost:8000/ask
+X-Internal-Key: dev-internal-key
+Content-Type: application/json
+
+{
+  "question": "Estatisticas do regime de solo?",
+  "k": 10
+}
+
+###
+POST http://localhost:8000/ask
+X-Internal-Key: dev-internal-key
+Content-Type: application/json
+
+{
+  "question": "Onde posso obter informação sobre o solo?",
+  "k": 5
+}
+
+###
+POST http://localhost:8000/ask
+X-Internal-Key: dev-internal-key
+Content-Type: application/json
+
+{
+  "question": "Onde consultar um cadastro predial?",
+  "k": 10
+}
+
+
+###
+POST http://localhost:8000/ask
+X-Internal-Key: dev-internal-key
+Content-Type: application/json
+
+{
+  "question": "Onde posso obter informação sobre legislação?",
+  "k": 10
+}
+
+

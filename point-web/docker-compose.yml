@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  point-data-viz:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: point-data-viz
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - point-network
+
+networks:
+  point-network:
+    external: true
+    name: point-infra_default
+

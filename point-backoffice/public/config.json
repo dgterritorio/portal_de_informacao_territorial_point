@@ -1,0 +1,34 @@
+{
+  "apiBaseUrl": "https://localhost",
+  "keycloak": {
+    "url": "https://localhost/auth",
+    "realm": "point-backoffice",
+    "clientId": "point-backoffice"
+  },
+  "app": {
+    "name": "PoInT Backoffice",
+    "version": "1.0.0"
+  },
+  "basePath": "/backoffice",
+  "features": {
+    "enableUserManagement": true,
+    "enableContentManagement": true,
+    "enableAnalytics": true
+  },
+  "monitoring": {
+    "grafanaUrl": "https://localhost/grafana/",
+    "prometheusUrl": "https://localhost/prometheus",
+    "lokiUrl": "https://localhost/loki",
+    "umamiUrl": "https://localhost/umami"
+  },
+  "analytics": {
+    "umamiUrl": "https://localhost/umami",
+    "websiteId": "6cbb1263-f817-4b0b-a6f0-4544a10db6e8"
+  },
+  "quickLinks": {
+    "publicPortalUrl": "https://localhost",
+    "analyticsPath": "/dashboard/analytics",
+    "cmsPath": "/dashboard/cms"
+  }
+}
+

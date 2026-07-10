@@ -1,0 +1,41 @@
+{
+  "apiBaseUrl": "https://localhost",
+  "keycloak": {
+    "url": "https://localhost/auth",
+    "realm": "point-frontend",
+    "clientId": "point-web"
+  },
+  "app": {
+    "name": "PoInT",
+    "version": "1.0.0"
+  },
+  "features": {
+    "enableUserRegistration": true,
+    "enableSearchHistory": true,
+    "enableMessages": true,
+    "enablePhoneNumber": false,
+    "enableEmailSmsNotifications": false
+  },
+  "map": {
+    "defaultCenter": {
+      "lat": 39.5,
+      "lng": -8.0
+    },
+    "defaultZoom": 7
+  },
+  "analytics": {
+    "umamiUrl": "https://localhost/umami",
+    "websiteId": ""
+  },
+  "externalUrls": {
+    "snig": "https://snig.dgterritorio.gov.pt",
+    "snigGeoportal": "https://snig.dgterritorio.gov.pt/geoportal",
+    "dgterritorio": "https://www.dgterritorio.gov.pt",
+    "dgterritorioObservatorio": "https://www.dgterritorio.gov.pt/Observatorio",
+    "mapaspt": "https://mapaspt.dgterritorio.gov.pt",
+    "bdnc": "https://bndc.dgterritorio.gov.pt",
+    "intelligt": "https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos?language=pt"
+  },
+  "ootuBaseUrl": "https://ootu.dgterritorio.gov.pt"
+}
+

@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Inter — variable font for body text and UI components */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Trebuchet MS — heading font for titles >= 20px */
+@font-face {
+  font-family: 'Trebuchet MS';
+  src: url('/fonts/trebuchet/trebuc.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Trebuchet MS';
+  src: url('/fonts/trebuchet/Trebuchet%20MS%20Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Trebuchet MS';
+  src: url('/fonts/trebuchet/Trebuchet-MS-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 249, 250, 251;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Headings >= 20px use Trebuchet MS by default; small headings override with font-sans */
+@layer base {
+  h1, h2, h3 {
+    font-family: 'Trebuchet MS', 'Inter', sans-serif;
+  }
+}
+
+/* ── Category Pill Cloud ──────────────────────────────────────────── */
+@keyframes pill-pop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.cat-cloud-wrapper {
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  max-height: 800px;
+  opacity: 1;
+}
+.cat-cloud-wrapper.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* ── Filter Pill Panel ────────────────────────────────────────────── */
+.filter-pill-panel {
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, opacity 0.22s ease-out;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.filter-pill-panel--open {
+  max-height: 420px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cat-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+  justify-content: center;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px 10px 10px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  min-width: 200px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-transform: capitalize;
+  line-height: 1.2;
+  backdrop-filter: blur(4px);
+  animation: pill-pop 0.28s ease forwards;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+/* Pills without an image keep symmetric padding */
+.cat-pill:not(.cat-pill--image) { padding: 14px 24px; gap: 6px; }
+
+.cat-pill:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.cat-pill:active { transform: translateY(0) scale(0.97); }
+.cat-pill.selected { box-shadow: 0 0 0 3px rgba(30,41,59,0.35); transform: translateY(-1px); }
+
+/* Image thumbnail inside pill — stays circular */
+.cat-pill-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Coloured circle shown when the image file is missing */
+.cat-pill-img-fallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.5;
+}
+.cat-pill-img-fallback.cat-blue   { background: #93c5fd; }
+.cat-pill-img-fallback.cat-teal   { background: #5eead4; }
+.cat-pill-img-fallback.cat-amber  { background: #fcd34d; }
+.cat-pill-img-fallback.cat-violet { background: #c4b5fd; }
+.cat-pill-img-fallback.cat-green  { background: #86efac; }
+.cat-pill-img-fallback.cat-cyan   { background: #67e8f9; }
+.cat-pill-img-fallback.cat-rose   { background: #fca5a5; }
+.cat-pill-img-fallback.cat-indigo { background: #a5b4fc; }
+.cat-pill-img-fallback.cat-orange { background: #fdba74; }
+.cat-pill-img-fallback.cat-slate  { background: #94a3b8; }
+
+.cat-blue   { background: rgba(219,234,254,0.90); border-color: rgba(147,197,253,0.7); color: #1e40af; }
+.cat-blue:hover   { background: rgba(191,219,254,0.98); }
+.cat-teal   { background: rgba(204,251,241,0.90); border-color: rgba(94,234,212,0.7);  color: #0f766e; }
+.cat-teal:hover   { background: rgba(153,246,228,0.98); }
+.cat-amber  { background: rgba(254,243,199,0.90); border-color: rgba(252,211,77,0.7);  color: #92400e; }
+.cat-amber:hover  { background: rgba(253,230,138,0.98); }
+.cat-violet { background: rgba(237,233,254,0.90); border-color: rgba(196,181,253,0.7); color: #5b21b6; }
+.cat-violet:hover { background: rgba(221,214,254,0.98); }
+.cat-green  { background: rgba(220,252,231,0.90); border-color: rgba(134,239,172,0.7); color: #14532d; }
+.cat-green:hover  { background: rgba(187,247,208,0.98); }
+.cat-cyan   { background: rgba(207,250,254,0.90); border-color: rgba(103,232,249,0.7); color: #164e63; }
+.cat-cyan:hover   { background: rgba(165,243,252,0.98); }
+.cat-rose   { background: rgba(255,228,230,0.90); border-color: rgba(252,165,165,0.7); color: #9f1239; }
+.cat-rose:hover   { background: rgba(254,205,211,0.98); }
+.cat-indigo { background: rgba(224,231,255,0.90); border-color: rgba(165,180,252,0.7); color: #312e81; }
+.cat-indigo:hover { background: rgba(199,210,254,0.98); }
+.cat-orange { background: rgba(255,237,213,0.90); border-color: rgba(253,186,116,0.7); color: #7c2d12; }
+.cat-orange:hover { background: rgba(254,215,170,0.98); }
+.cat-slate  { background: rgba(226,232,240,0.90); border-color: rgba(148,163,184,0.7); color: #1e293b; }
+.cat-slate:hover  { background: rgba(203,213,225,0.98); }
+
+.cat-toggle-btn {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #9ca3af;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.cat-toggle-btn:hover                 { background: #f3f4f6; color: #1e293b; }
+.cat-toggle-btn[aria-expanded="true"] { color: #1e3a5f; background: #e0e7ff; }
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* News carousel parallax animation */
+@keyframes slideInFromRight  { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slideOutToLeft    { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes slideInFromLeft   { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes slideOutToRight   { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes progressBar       { from { width: 0%; } to { width: 100%; } }
+
+.animate-slide-in-right  { animation: slideInFromRight  500ms cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.animate-slide-out-left  { animation: slideOutToLeft    500ms cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.animate-slide-in-left   { animation: slideInFromLeft   500ms cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.animate-slide-out-right { animation: slideOutToRight   500ms cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.animate-progress-bar    { animation: progressBar 6500ms 500ms linear both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in-right, .animate-slide-out-left,
+  .animate-slide-in-left,  .animate-slide-out-right,
+  .animate-progress-bar {
+    animation-duration: 0ms;
+  }
+}

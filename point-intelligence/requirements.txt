@@ -1,0 +1,12 @@
+scrapy>=2.11
+psycopg2-binary
+sentence-transformers
+fastapi
+uvicorn[standard]
+beautifulsoup4
+lxml
+python-dotenv
+itemadapter
+prometheus-client
+pyyaml
+httpx
